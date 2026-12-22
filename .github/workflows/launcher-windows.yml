@@ -66,6 +66,7 @@ jobs:
           })
           $deadline.Start()
           [Threading.SynchronizationContext]::SetSynchronizationContext((New-Object Windows.Forms.WindowsFormsSynchronizationContext))
+          $testedGames = @()
           $form.Show()
           Wait-Until { -not (Read-Control checking) }
           $play = Read-Control play
@@ -94,9 +95,10 @@ jobs:
               $child = Get-Process -Name $key -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $path }
               if (!$child) { throw 'Processus de jeu absent' }
               Write-Host ($title.Name + ' lance en un clic | ' + $child.Id)
-              $form.Close()
-              $form.Dispose()
-              $child | Stop-Process
+              # Keep this instance alive while a fresh library reads the same installation.
+              $testedGames += $child
+              $form.Hide()
+              Write-Host ('Ouverture d une autre bibliotheque | ' + $title.Name)
               $form = [Activator]::CreateInstance($type,$priv,$null,@($guest),$null)
               $type.GetField('window','Static,NonPublic').SetValue($null,$form)
               $form.Show()
@@ -107,10 +109,12 @@ jobs:
               if ($play.Text -ne 'Jouer' -or (Read-Control states)[$n].ToString() -ne 'CurrentVersion') { throw 'Jeu non reconnu a la reouverture' }
               Write-Host ($title.Name + ' reconnu et a jour')
           }
-          $form.Close()
-          $form.Dispose()
           $deadline.Stop()
           $studio = $game.GetMethod('StudioSource').Invoke($null,[string[]]@([string]$env:RUNNER_TEMP))
           $project = $studio.Sync()
           if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incompletes' }
           Write-Host 'Sources studio recues et verifiees. Aucune installation d outils sur le runner.'
+          # Stop only the two test players on the disposable VM after all UI assertions.
+          foreach ($process in $testedGames) {
+              if (!$process.HasExited) { $process.Kill() }
+          }
