@@ -21,14 +21,24 @@ jobs:
           Add-Type -AssemblyName System.Windows.Forms
           $base = 'https://ohiho.vercel.app/launcher/'
           $ProgressPreference = 'SilentlyContinue'
-          $target = Join-Path $env:RUNNER_TEMP 'OHIHO.exe'
+          $downloadName = [regex]::Match((Get-Content -Raw .\index.html), 'href="/launcher/(OHIHO-[0-9]+[.][0-9]+[.][0-9]+[.]exe)"').Groups[1].Value
+          if (!$downloadName) { throw 'Fichier versionne introuvable sur la page du launcher' }
+          $labelVersion = [IO.Path]::GetFileNameWithoutExtension($downloadName).Substring(6)
+          $target = Join-Path $env:RUNNER_TEMP $downloadName
           $expected = (Get-FileHash .\OHIHO.exe).Hash
           for ($attempt=0; $attempt -lt 30; $attempt++) {
-              Invoke-WebRequest ($base + 'OHIHO.exe?ci=' + $env:GITHUB_SHA) -OutFile $target -UseBasicParsing
+              try {
+                  Invoke-WebRequest ($base + $downloadName + '?ci=' + $env:GITHUB_SHA) -OutFile $target -UseBasicParsing
+              } catch {
+                  if ($attempt -ge 29 -or [int]$_.Exception.Response.StatusCode -ne 404) { throw }
+                  Start-Sleep -Seconds 5
+                  continue
+              }
               if ((Get-FileHash $target).Hash -eq $expected) { break }
               Start-Sleep -Seconds 5
           }
           if ((Get-FileHash $target).Hash -ne $expected) { throw 'La production ne correspond pas au commit' }
+          Write-Host ('Fichier public conforme | ' + $downloadName)
           $program = [Reflection.Assembly]::LoadFrom($target)
           $type = $program.GetType('Start',$true)
           $game = $program.GetType('Game',$true)
@@ -86,7 +96,7 @@ jobs:
           using System;
           using System.Windows.Forms;
           public static class WizardCheck {
-              public static void Test(Button setup, bool hasFixture) {
+              public static void Test(Button setup, bool hasFixture, string labelVersion) {
                   string error=null;
                   bool pressed=false,observed=false;
                   DateTime limit=DateTime.UtcNow.AddSeconds(55);
@@ -106,6 +116,11 @@ jobs:
                           if(!pressed) {
                               if(tools.StartsWith("Recherche"))return;
                               Console.WriteLine("Studio probe | "+dlg.Controls["EngineStatus"].Text+" | "+tools);
+                              bool versionShown=false;
+                              foreach(Control c in dlg.Controls)
+                                  if(c.Visible && c.Text.Contains("STUDIO") && c.Text.TrimEnd().EndsWith(labelVersion))versionShown=true;
+                              if(!versionShown){error="Missing studio version";timer.Stop();dlg.Close();return;}
+                              Console.WriteLine("Studio version visible | "+labelVersion);
                               if(!go.Enabled || !dlg.Controls["ChooseEngine"].Enabled) {
                                   error="Inactive build or engine picker";timer.Stop();dlg.Close();return;
                               }
@@ -124,7 +139,7 @@ jobs:
               }
           }
           '@
-          [WizardCheck]::Test((Read-Control setup),$false)
+          [WizardCheck]::Test((Read-Control setup),$false,$labelVersion)
           $fake = Join-Path $env:RUNNER_TEMP 'Studio Test\UE_5.9'
           $batch = Join-Path $fake 'Engine\Build\BatchFiles'
           $bin = Join-Path $fake 'Engine\Binaries\Win64'
@@ -134,7 +149,7 @@ jobs:
           Set-Content -Encoding ascii -LiteralPath (Join-Path $bin 'UnrealEditor-Cmd.exe') -Value 'not executable'
           Set-Content -Encoding ascii -LiteralPath (Join-Path $batch 'Build.bat') -Value @('@echo error C1234: OHIHO_STUDIO_CI','@exit /b 2')
           $env:RAIDUP_ENGINE = $fake
-          [WizardCheck]::Test((Read-Control setup),$true)
+          [WizardCheck]::Test((Read-Control setup),$true,$labelVersion)
           Remove-Item Env:\RAIDUP_ENGINE
           $deadline.Stop()
           $deadline.Start()
