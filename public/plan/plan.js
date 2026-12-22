@@ -21,7 +21,7 @@ const momentButtons = all('[data-moment]');
 const moments = ['Préparation', 'Impact', 'Riposte'];
 const roles = { tank: 'Tank', rogue: 'Assassin', heal: 'Soigneur', mage: 'Mage' };
 const groups = [[], ['rogue'], ['tank','rogue'], ['tank','rogue','heal'], ['tank','rogue','heal','mage']];
-let team = 3;
+let team = 4;
 let moment = 1;
 
 function threatValues() {
@@ -34,7 +34,16 @@ function threatValues() {
 }
 
 function showThreat(values, focus) {
-  const bars = groups[team].map(role => {
+  // Garder les barres en place pour voir qui dépasse qui, même en changeant de groupe.
+  for (const role of Object.keys(roles)) {
+    const current = $('threat').querySelector('[data-role="' + role + '"]');
+    if (current) {
+      current.hidden = !groups[team].includes(role);
+      current.classList.toggle('focus', role === focus);
+      current.querySelector('.gauge-label span:last-child').textContent = (values[role] ?? 0) + ' %';
+      current.querySelector('.track > div').style.width = (values[role] ?? 0) + '%';
+      continue;
+    }
     const row = document.createElement('div');
     row.className = 'gauge' + (role === focus ? ' focus' : '');
     row.dataset.role = role;
@@ -52,9 +61,10 @@ function showThreat(values, focus) {
     fill.style.width = values[role] + '%';
     track.append(fill);
     row.append(label, track);
-    return row;
-  });
-  $('threat').replaceChildren(...bars);
+    row.hidden = !groups[team].includes(role);
+    $('threat').append(row);
+  }
+  $('raid-target').dataset.role = focus;
   $('raid-target').textContent = (moment === 2 ? 'Prochaine cible · ' : 'Cible du golem · ') + roles[focus];
 }
 
@@ -62,7 +72,7 @@ function tactics(switched) {
   if (team === 1) {
     return {rogue: [
       'Attirez le poing du golem vers un côté de la salle et gardez une sortie. En solo, son attention reste sur vous.',
-      'Esquivez au dernier instant. Son poing reste coincé dans la pierre. Accrochez vos grappins et prenez de la hauteur.',
+      'Faites une roulade sur le côté au dernier instant. Le poing du golem se coince dans la pierre. Lancez vos grappins et prenez de la hauteur.',
       'Frappez la nuque puis décrochez avant qu’il puisse vous saisir. S’il survit, provoquez une autre frappe lourde.'
     ][moment]};
   }
@@ -84,7 +94,7 @@ function tactics(switched) {
   return {
     tank: switched ? 'L’Assassin vient de vous dépasser. Si votre provocation est disponible, attirez le golem avant qu’il arme sa prochaine frappe.'
       : 'La provocation expire. Votre dernière parade a généré assez de menace pour garder le golem face à vous.',
-    rogue: switched ? 'Le golem a survécu au deuxième coup. Vous avez l’aggro. Coupez les câbles et esquivez sa main avant qu’elle se referme.'
+    rogue: switched ? 'Le golem a survécu au deuxième coup. Vous avez l’aggro. Coupez les câbles et esquivez sa main avec une roulade dès que vous touchez le sol.'
       : 'Vous frappez la nuque une fois et décrochez. Le Tank garde l’aggro et vous pouvez préparer le passage suivant.',
     heal: switched ? 'Interrompez l’amplification. Rejoignez l’Assassin pour le soigner dès qu’il est hors de portée de la main.'
       : full ? 'Si le Tank est en sécurité, amplifiez le Mage pendant la prochaine vague de sbires.' : 'Revenez vers le Tank. Restaurez ses PV avant le prochain impact et surveillez la menace de vos soins.',
@@ -92,7 +102,7 @@ function tactics(switched) {
   };
 }
 
-function draw() {
+function draw(animate = false) {
   const solo = team === 1, full = team === 4, impact = moment === 1, riposte = moment === 2;
   const values = threatValues();
   const focus = groups[team].find(role => values[role] === 100);
@@ -102,6 +112,8 @@ function draw() {
   teamButtons.forEach(b => pressed(b, Number(b.dataset.team) === team));
   momentButtons.forEach(b => pressed(b, Number(b.dataset.moment) === moment));
   $('raid-risk').hidden = solo || !riposte;
+  $('consequence').dataset.role = focus;
+  $('consequence').textContent = turn ? 'Le golem se retourne contre l’Assassin.' : 'Le Tank garde l’aggro.';
   showThreat(values, focus);
   const copy = tactics(turn);
   for (const role of Object.keys(roles)) {
@@ -126,7 +138,7 @@ function draw() {
   const x = solo && !moment ? 166 : landingX;
   attr('main','transform',turn ? 'translate(680 0) scale(-1 1)' : 'translate(0 0)');
   attr('ground','transform','translate(' + x + ' 188) scale(' + (solo && !moment ? '-1.15' : '1.15') + ' 1.15)');
-  attr('arc','d',solo ? 'M156 166Q108 8 397 29' : 'M' + (landingX+5) + ' 167Q' + (landingX+28) + ' 45 467 31');
+  attr('arc','d',solo ? 'M90 166Q44 1 397 29' : 'M' + (landingX+5) + ' 167Q' + (landingX+28) + ' 45 467 31');
   attr('grapple','d','M' + (landingX-24) + ' 145 381 112M' + (landingX-23) + ' 149 395 118');
   attr('look','d',turn ? 'M402 90Q454 57 ' + (landingX-15) + ' 94' : solo && impact ? 'M278 90Q320 1 381 13' : 'M278 90Q229 67 184 97');
   attr('focus','x',turn ? landingX-2 : solo && impact ? 394 : 169);
@@ -135,6 +147,7 @@ function draw() {
   $('raid-rogue-name').classList.toggle('focused', focus === 'rogue');
   $('raid-tank-name').classList.toggle('focused', focus === 'tank');
   attr('drawing','aria-label',moments[moment] + '. ' + groups[team].map(r=>roles[r]).join(', ') + '. Le golem cible ' + (focus === 'rogue' ? 'l’Assassin.' : 'le Tank.'));
+  if (solo && impact) attr('drawing','aria-label','L’Assassin esquive le poing du golem en roulade, puis s’élance au grappin vers la nuque.');
   // Un seul faisceau à la fois, connecté à la cible choisie à cet instant.
   const link = $('raid-beam');
   const onRogue = impact || (riposte && turn);
@@ -142,8 +155,179 @@ function draw() {
     : full && riposte ? 'M82 124Q299 -47 572 126' : 'M82 124Q120 76 164 129');
   show('ward', !moment);
   show('pulse',riposte && (turn || !full));
+  if (animate) animateRaid(solo, impact, turn);
 }
-teamButtons.forEach(button => button.addEventListener('click', () => {team = Number(button.dataset.team);draw()}));
-momentButtons.forEach(button => button.addEventListener('click', () => {moment = Number(button.dataset.moment);draw()}));
-$('raid-extra').addEventListener('change',draw);
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const sizeButton = $('text-size');
+function setSize(large) {
+  document.documentElement.classList.toggle('large-type', large);
+  pressed(sizeButton, large);
+  sizeButton.textContent = large ? 'A−' : 'A+';
+  sizeButton.title = large ? 'Taille de texte normale' : 'Agrandir le texte';
+}
+try { setSize(localStorage.getItem('ohiho-plan-large') === 'true'); } catch { setSize(false); }
+sizeButton.addEventListener('click', () => {
+  const large = sizeButton.getAttribute('aria-pressed') !== 'true';
+  setSize(large);
+  try { localStorage.setItem('ohiho-plan-large', String(large)); } catch {}
+});
+
+const chapters = all('nav a').map(link => ({link, section: $(link.hash.slice(1))}));
+let activeChapter;
+function updateReading() {
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const fraction = Math.min(1, Math.max(0, scrollY / max));
+  $('reading-progress').style.transform = 'scaleX(' + fraction + ')';
+  const current = fraction === 1 ? chapters.at(-1) :
+    chapters.findLast(item => item.section.getBoundingClientRect().top <= innerHeight * .35);
+  if (current === activeChapter) return;
+  activeChapter?.link.removeAttribute('aria-current');
+  current?.link.setAttribute('aria-current', 'location');
+  activeChapter = current;
+}
+window.addEventListener('scroll', updateReading, {passive:true});
+new ResizeObserver(updateReading).observe(document.body);
+
+all('.landmarks button').forEach(button => button.addEventListener('click', () => {
+  const more = $(button.getAttribute('aria-controls'));
+  more.hidden = !more.hidden;
+  button.setAttribute('aria-expanded', String(!more.hidden));
+}));
+
+if (!motion.matches) {
+  const sparks = document.querySelector('.sparks');
+  for (let i=0; i<20; i++) {
+    const spark = document.createElement('i');
+    spark.style.left = 43 + Math.random()*54 + '%';
+    spark.style.bottom = Math.random()*38 + '%';
+    spark.style.animationDelay = Math.random()*1.7 + 's';
+    sparks.append(spark);
+  }
+}
+
+// Les positions sont celles du tracé de chaque schéma, indépendantes de la taille de l'écran.
+function swing(actor, path, endX, endY, delay) {
+  const length = path.getTotalLength();
+  const keys = [];
+  for (let i=0; i<=32; i++) {
+    const point = path.getPointAtLength(length*i/32);
+    keys.push({transform:'translate(' + (point.x-endX) + 'px,' + (point.y-endY) + 'px) rotate(' + (i-32)*2.8 + 'deg)', opacity:1});
+  }
+  keys.push({transform:'translate(0,0)', opacity:1});
+  actor.animate(keys, {duration:1050, delay, easing:'cubic-bezier(.36,.03,.35,1)', fill:'backwards'});
+  actor.animate([{opacity:0},{opacity:0}], {duration:delay});
+}
+function dodge(actor) {
+  actor.animate([
+    {transform:'translateX(36px) rotate(0deg)',opacity:0},
+    {transform:'translate(32px,-2px) rotate(-35deg)',opacity:1,offset:.1},
+    {transform:'translate(12px,-3px) rotate(-225deg)',opacity:1,offset:.65},
+    {transform:'translateX(0) rotate(-360deg)',opacity:0}
+  ], {duration:565});
+}
+function flash(el,delay=0) {
+  el.animate([{filter:'none'},{filter:'brightness(1.7) drop-shadow(0 0 5px #ffd39e)'},{filter:'none'}],{duration:480,delay});
+}
+function cancelScene(scene) {
+  scene.getAnimations({subtree:true}).forEach(animation => {
+    if (!animation.animationName) animation.cancel();
+  });
+}
+function demoDodge() {
+  if (motion.matches) return;
+  const scene = document.querySelector('#fiche-assassin .duel');
+  cancelScene(scene);
+  dodge(scene.querySelector('.rolling'));
+  scene.querySelector('.at-rest').animate([{opacity:0},{opacity:1}],{delay:420,duration:150,fill:'backwards'});
+  scene.querySelector('.anchor-lines').animate([{opacity:0},{opacity:1}],{delay:530,duration:220,fill:'backwards'});
+  swing($('airborne'), $('swing-path'), 247, 28, 790);
+  flash(scene.querySelector('.weak-spot'), 1760);
+}
+$('show-dodge').addEventListener('click', demoDodge);
+classButtons[0].addEventListener('click', demoDodge);
+
+function animateRaid(solo, impact, turn) {
+  cancelScene($('raid-drawing'));
+  if (motion.matches) return;
+  if (impact) {
+    if (solo) dodge($('raid-roll'));
+    swing($('raid-air'), $('raid-arc'), 433, 30, solo ? 540 : 0);
+    $('raid-cable').animate([{opacity:0},{opacity:1}],{delay:solo ? 1350 : 810,duration:150,fill:'backwards'});
+    flash($('raid-slam'), 180);
+  } else if (turn) {
+    $('raid-main').animate([
+      {transform:'translateX(680px) scaleX(-1) translateX(10px)'},
+      {transform:'translateX(680px) scaleX(-1)'}
+    ],{duration:280,easing:'ease-out'});
+  }
+  flash($('raid-focus'), solo && impact ? 1450 : 100);
+}
+
+const play = $('play-raid');
+let timer = null;
+function stopPlayback() {
+  clearTimeout(timer);
+  timer = null;
+  play.classList.remove('playing');
+  play.querySelector('use').setAttribute('href', '#play');
+  play.querySelector('span').textContent = 'Animer le combat';
+}
+function nextMoment() {
+  moment++;
+  draw(true);
+  if (moment === 2) stopPlayback();
+  else timer = setTimeout(nextMoment, 3400);
+}
+play.addEventListener('click', () => {
+  if (timer !== null) {
+    stopPlayback();
+    cancelScene($('raid-drawing'));
+    return;
+  }
+  play.classList.add('playing');
+  play.querySelector('use').setAttribute('href', '#stop');
+  play.querySelector('span').textContent = 'Arrêter la séquence';
+  moment = -1;
+  nextMoment();
+});
+teamButtons.forEach(button => button.addEventListener('click', () => {
+  stopPlayback();
+  team = Number(button.dataset.team);
+  draw(true);
+}));
+momentButtons.forEach(button => button.addEventListener('click', () => {
+  stopPlayback();
+  moment = Number(button.dataset.moment);
+  draw(true);
+}));
+$('raid-extra').addEventListener('change', () => draw(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); });
+motion.addEventListener('change', () => {
+  stopPlayback();
+  cancelScene($('raid-drawing'));
+  cancelScene($('fiche-assassin'));
+});
 draw();
+
+// Démonstration du passage entre les deux premiers étages.
+const gate = $('passage');
+const gateButton = $('gate-button');
+const gateStates = {
+  locked: ['Étage 1 sur 100', 'Porte dimensionnelle fermée',
+    'Le golem de pierre garde le passage. Il faut le vaincre pour quitter cet étage.', 'Vaincre le golem', 'open'],
+  open: ['Étage 1 sur 100 · Boss vaincu', 'La porte s’ouvre',
+    'Le golem est tombé. Franchissez le portail pour rejoindre le biome suivant avec votre équipement et votre butin.', 'Franchir la porte', 'crossed'],
+  crossed: ['Étage 2 sur 100', 'Un nouveau biome',
+    'D’autres monstres, ressources et boss vous attendent. À chaque étage, battez le boss pour poursuivre l’ascension jusqu’au sommet.', 'Revoir l’étage 1', 'locked']
+};
+gateButton.addEventListener('click', () => {
+  const state = gateStates[gate.dataset.state][4];
+  gate.dataset.state = state;
+  const [level, title, copy, action] = gateStates[state];
+  gate.querySelector('.gate-label').textContent = level;
+  gate.querySelector('h3').textContent = title;
+  gate.querySelector('.gate-copy').textContent = copy;
+  gateButton.querySelector('span').textContent = action;
+  if (!motion.matches) flash(gate.querySelector('.portal'));
+});

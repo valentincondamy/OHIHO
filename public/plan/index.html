@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le golem de pierre · Plan du jeu — OHIHO</title>
-  <meta name="description" content="Du village au premier donjon, explorez le plan de notre Action-RPG 3D. Découvrez les classes et testez les changements d’aggro face au golem de pierre.">
+  <title>La tour aux 100 étages · Plan du jeu — OHIHO</title>
+  <meta name="description" content="Explorez la tour aux 100 étages de notre Action-RPG 3D. Découvrez les classes et testez les changements d’aggro face au golem de pierre.">
   <link rel="canonical" href="https://ohiho.vercel.app/plan">
   <meta property="og:url" content="https://ohiho.vercel.app/plan">
-  <meta property="og:title" content="Le golem de pierre · OHIHO">
-  <meta property="og:description" content="Un donjon, plusieurs façons de le vaincre. Le plan interactif du prochain Action-RPG du studio OHIHO.">
+  <meta property="og:title" content="La tour aux 100 étages · OHIHO">
+  <meta property="og:description" content="Un biome par étage, un boss pour ouvrir la porte. Le plan interactif du prochain Action-RPG du studio OHIHO.">
   <meta property="og:image" content="https://ohiho.vercel.app/plan/carriere.webp">
   <meta property="og:image:alt" content="Un aventurier s’élance au grappin vers un golem colossal dans une ancienne carrière.">
   <meta name="theme-color" content="#10101b">
@@ -21,6 +21,13 @@
 <body id="haut">
 <a href="#parcours" class="skip">Aller au parcours</a>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols" width="0" height="0"><defs>
+  <g id="rolling" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="var(--blueprint)">
+    <path d="M-7 6Q-11 0-5-7Q0-12 6-7L10-1 6 3 2-1-2 2 0 7Z" fill="var(--ice)"/>
+    <path d="M-3-2 0-6 6-5 7-1 2 1Z" fill="var(--ink)" stroke="var(--ink)"/>
+    <path d="M-6 4 2 8 7 6M-6-4-4 0 1 4M-11 5Q-16-6-4-11" fill="none"/>
+  </g>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="daggers" viewBox="0 0 24 24"><path d="m3 2 5 2 11 13-2 2L5 8Zm12 18 5-5m-2 3 4 4M14 8l3-4 5-2-2 6-4 4M9 15l-4 4-2-2 4-4M2 15l7 6M5 18l-4 4"/></symbol>
@@ -33,25 +40,30 @@
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="OHIHO, accueil"><img src="/launcher/mark.svg" alt="" width="34" height="34">OHIHO</a>
     <nav aria-label="Plan du jeu"><a href="#parcours">Parcours</a><a href="#classes">Classes</a><a href="#aggro">Aggro</a><a href="#suite">La suite</a></nav>
-    <a class="studio" href="/launcher">Launcher <svg class="icon"><use href="#arrow"/></svg></a>
+    <div class="tools">
+      <button id="text-size" type="button" aria-label="Grands caractères" aria-pressed="false" title="Agrandir le texte">A+</button>
+      <a class="studio" href="/launcher">Launcher <svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
   </div>
+  <div id="reading-progress" aria-hidden="true"></div>
 </header>
 <main>
   <section class="hero" aria-labelledby="titre">
     <img class="art" src="/plan/carriere.webp" alt="Un Assassin en plein vol, suspendu à deux grappins sur l’épaule du golem." width="1983" height="793" fetchpriority="high">
+    <div class="sparks" aria-hidden="true"></div>
     <div class="wrap intro">
       <div class="hero-text">
         <p class="label"><svg class="icon"><use href="#diamond"/></svg> Action-RPG 3D <span>·</span> En conception</p>
-        <h1 id="titre">Le golem <br>de pierre</h1>
-        <p class="pitch">Du premier équipement au premier boss, découvrez comment chaque classe peut changer l’issue du combat.</p>
+        <h1 id="titre">La tour aux <br><span>100 étages</span></h1>
+        <p class="pitch">Chaque étage a son <strong>biome</strong>, ses monstres et ses ressources. Battez le boss pour ouvrir la <strong>porte dimensionnelle</strong> et monter d’un étage.</p>
         <a class="cta" href="#aggro">Explorer le combat <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
-      <span class="caption">Illustration de recherche · La carrière</span>
+      <span class="caption">Étage 01 · Le golem de pierre</span>
     </div>
   </section>
   <section class="wrap chapter route" id="parcours">
-    <p class="label">01 <span></span> Progression</p>
-    <h2>Du village au premier donjon</h2>
+    <p class="label">01 <span></span> Progression · Étage 1</p>
+    <h2>Du village au <em>premier donjon</em></h2>
     <div class="landmarks">
       <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".92" aria-hidden="true">
       <path d="M12 108 95 76 189 106V115L108 145 12 116Z" fill="var(--shale)"/>
@@ -76,7 +88,11 @@
       <use href="#oh-pine" transform="translate(32 109) scale(.86)"/>
       <path d="M50 115 56 109 64 111 68 118 58 120Z" fill="var(--snow)"/>
       <path d="M143 117V89M135 93 150 89 155 92 150 98 135 101Z" fill="var(--warm)" stroke="var(--copper)"/>
-    </svg><figcaption><h3>Le village</h3><p>Tous les aventuriers sont humains et partent du même village.</p></figcaption></figure>
+    </svg><figcaption>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-1">Le village<span aria-hidden="true"></span></button></h3>
+        <p>Les aventuriers humains partent tous du même village.</p>
+        <p id="etape-1" class="step-more" hidden>Choisissez votre classe et essayez vos premières compétences avant de partir.</p>
+      </figcaption></figure>
       <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".92" aria-hidden="true">
       <defs>
         <g id="oh-pine">
@@ -125,7 +141,11 @@
       <use href="#oh-coin" x="161" y="118"/><use href="#oh-coin" x="133" y="122"/>
       <use href="#oh-glint" color="var(--blueprint)" x="55" y="24"/><use href="#oh-glint" color="var(--blueprint)" x="110" y="34"/>
       <path d="M33 112 30 107M35 113 37 106M171 102 172 97M174 103 177 100" stroke="var(--jade)" stroke-width="1.4"/>
-    </svg><figcaption><h3>Les premiers monstres</h3><p>Combattez aux alentours pour gagner de l’or et récolter des matériaux.</p></figcaption></figure>
+    </svg><figcaption>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-2">Les premiers monstres<span aria-hidden="true"></span></button></h3>
+        <p>Battez les monstres pour récolter de l’or et des matériaux.</p>
+        <p id="etape-2" class="step-more" hidden>Revenez chasser près du village pour trouver les composants qui vous manquent.</p>
+      </figcaption></figure>
       <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".96" aria-hidden="true">
       <path d="M14 109 96 81 186 106 186 114 103 144 14 117Z" fill="var(--shale)"/>
       <path d="M14 109 96 81 186 106 103 136Z" fill="var(--snow)"/>
@@ -142,7 +162,7 @@
       <path d="M131 72V85M73 63 104 70M110 71 123 74M136 79 153 72M137 60 144 62 139 64 132 62Z"/>
       <path d="M77 57 94 51 109 55 163 30 149 45 110 62Z" fill="var(--heat)" stroke="var(--copper)"/>
       <path d="M97 57 109 58 154 38" stroke="var(--paper)" stroke-width="1.55"/>
-      <g transform="rotate(-27 96 33)">
+      <g class="hammer" transform="rotate(-27 96 33)">
         <path d="M79 29H170L174 33 170 37H79Z" fill="var(--heat)" stroke="var(--copper)"/>
         <path d="M137 29 141 37M143 29 147 37M149 29 153 37M155 29 159 37M161 29 165 37" stroke="var(--copper)"/>
         <path d="M80 10 88 7 111 13 111 49 103 53 80 47Z" fill="var(--shale)"/>
@@ -154,7 +174,11 @@
       <path d="M66 41 56 26 M72 37 68 23M45 42 58 46 M121 51 142 47M113 51 124 42M59 32 49 24" stroke="var(--heat)" stroke-width="1.8"/>
       <use href="#oh-glint" x="42" y="30" color="var(--copper)"/><use href="#oh-glint" x="72" y="49" color="var(--copper)"/>
       <g fill="var(--warm)" stroke="var(--copper)"><path d="M25 109 27 101 43 96 61 101 63 109 47 115Z"/><path d="M27 101 46 106 61 101M46 106 47 115"/><path d="M135 117 137 110 154 104 168 108 170 115 151 122Z"/><path d="M137 110 151 114 168 108M151 114V122"/></g>
-    </svg><figcaption><h3>L’atelier</h3><p>Fabriquez vos armes et vos armures. Combinez leurs effets avec vos compétences.</p></figcaption></figure>
+    </svg><figcaption>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-3">L’atelier<span aria-hidden="true"></span></button></h3>
+        <p>Fabriquez vos armes et vos armures avec votre butin.</p>
+        <p id="etape-3" class="step-more" hidden>Un Tank peut opter pour un grand bouclier ou garder une main libre pour son épée.</p>
+      </figcaption></figure>
       <figure><svg id="golem-plate" class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".95" aria-hidden="true">
       <defs>
         <g id="oh-arm">
@@ -194,12 +218,62 @@
       <path d="M88 43 100 48 112 43 110 54 100 59 90 54Z" fill="var(--shale)"/>
       <path d="M100 48V58M100 16 104 22 100 28 96 22Z" fill="var(--boss)" stroke="var(--vein)"/>
       <path d="M9 73 12 58 19 67 17 76ZM177 55 185 40 189 52 182 61ZM25 38 25 31 32 34 31 41Z" fill="var(--soft)" stroke="var(--vein)"/>
-    </svg><figcaption><h3>La carrière</h3><p>Franchissez les salles du donjon et affrontez le golem géant, en solo puis en coopération.</p></figcaption></figure>
+    </svg><figcaption>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-4">La carrière<span aria-hidden="true"></span></button></h3>
+        <p>Traversez le donjon et affrontez le golem, seul ou en groupe.</p>
+        <p id="etape-4" class="step-more" hidden>Esquivez ses frappes lourdes. Son poing se coince dans la pierre et vous laisse une ouverture.</p>
+      </figcaption></figure>
     </div>
-    <div class="loop"><span>Les fragments du golem ouvrent de nouvelles recettes à l’atelier.</span></div>
+    <div class="loop"><span>Les <strong>fragments du golem</strong> débloquent de nouvelles recettes à l’atelier.</span></div>
+    <div class="gate" id="passage" data-state="locked">
+      <svg viewBox="0 0 240 180" class="portal" aria-hidden="true" fill="none" stroke="#bab1dc" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25">
+        <defs>
+          <radialGradient id="rift"><stop stop-color="#f8f6ff"/><stop offset=".32" stop-color="#9adfff"/><stop offset=".67" stop-color="#9a66ec"/><stop offset="1" stop-color="#322558"/></radialGradient>
+          <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#69658a"/><stop offset="1" stop-color="#292743"/></linearGradient>
+          <g id="pillar">
+            <path d="M56 137V69C56 44 79 21 107 15L114 38Q82 44 82 75V137Z" fill="url(#stone)"/>
+            <path d="M55 94H82M56 70H82M60 49 85 59M80 28 96 45M68 118V76Q68 46 107 27" stroke="#9893bd"/>
+            <path d="M51 127 61 119H85L90 127V140H51Z" fill="#484561"/>
+            <path d="M51 127H89M70 128V139"/>
+            <path d="M62 88 68 75 74 88 68 101Z" class="sigil" fill="var(--gate)" stroke="var(--gate)"/>
+          </g>
+          <clipPath id="opening"><path d="M80 139V77A40 40 0 0 1 160 77V139Z"/></clipPath>
+        </defs>
+        <path d="M14 139 71 116H171L226 139 167 161H65Z" fill="#28273c"/>
+        <path d="M14 139V146L66 168H167L226 146V139M65 161V168M167 161V168" stroke="#8580a5"/>
+        <path d="M80 139V77A40 40 0 0 1 160 77V139Z" fill="#100f1c" stroke="var(--gate)" stroke-width="3"/>
+        <g clip-path="url(#opening)">
+          <g class="vortex">
+            <circle cx="120" cy="90" r="75" fill="url(#rift)" stroke="none"/>
+            <g stroke="#fff" stroke-width="1.7" opacity=".8">
+              <path d="M70 45Q140 20 153 72T108 115Q70 97 108 72T130 102" />
+              <path d="M173 132Q102 165 82 108T133 66Q170 82 135 111T109 85"/>
+              <circle cx="120" cy="90" r="48" stroke-dasharray="14 8 50 45"/>
+            </g>
+          </g>
+        </g>
+        <g class="lock" stroke="var(--gate)" stroke-width="2.4">
+          <path d="M111 87V80A9 9 0 0 1 129 80V87"/>
+          <rect x="106" y="87" width="28" height="23" rx="4" fill="#493049"/>
+          <path d="M120 96V102" stroke-width="4"/>
+        </g>
+        <use href="#pillar"/><use href="#pillar" transform="translate(240 0) scale(-1 1)"/>
+        <path d="M101 17 120 5 139 17 130 40 120 48 110 40Z" fill="#453e69"/>
+        <path d="M111 22 120 11 129 22 120 39Z" fill="var(--gate)" stroke="var(--gate)"/>
+        <path d="M87 130H153L163 139H77ZM77 139H163L174 148H66ZM66 148H174L187 158H53Z" fill="url(#stone)"/>
+        <path d="M105 139 100 148M138 148 145 158M120 130V139" stroke="#847baa"/>
+        <path d="M30 118V100M22 109H38M191 49V36M184 43H198M201 132V114M193 123H209" stroke="var(--gate)" stroke-width="2"/>
+      </svg>
+      <div class="gate-info" aria-live="polite" aria-atomic="true">
+        <p class="gate-label">Étage 1 sur 100</p>
+        <h3>Porte dimensionnelle fermée</h3>
+        <p class="gate-copy">Le golem de pierre garde le passage. Il faut le vaincre pour quitter cet étage.</p>
+      </div>
+      <button type="button" id="gate-button"><span>Vaincre le golem</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
     <details>
       <summary>Qu’est-ce qu’on garde après le donjon ?</summary>
-      <p>Le personnage conserve ses niveaux, son or, ses ressources et ses équipements. On peut revenir chercher le composant rare d’une recette, changer d’équipement ou s’entraîner à vaincre le boss avec moins d’aide.</p>
+      <p>Le personnage conserve <b>ses niveaux, son or, ses ressources et ses équipements</b>. On peut revenir chercher le composant rare d’une recette, changer d’équipement ou s’entraîner à vaincre le boss avec moins d’aide.</p>
       <p>À maîtrise égale, le meilleur équipement donne l’avantage. À équipement égal, la précision, les déplacements et le timing départagent les joueurs. Une esquive réussie peut rendre possible un combat qu’on pensait hors de portée.</p>
       <p><strong>Piste de fabrication.</strong> Des éclats de roche, des cristaux et un cœur de golem rare pourraient servir à forger une panoplie inspirée du boss.</p>
     </details>
@@ -207,8 +281,8 @@
   <section class="shade" id="classes">
     <div class="wrap chapter">
       <p class="label">02 <span></span> Classes</p>
-      <h2>Un golem, plusieurs façons de l’affronter</h2>
-      <p class="lead">Dans l’ancienne carrière, un tas de rochers couverts de mousse se relève. Le poing du golem fissure le sol. Sa première frappe donne à chaque classe une occasion différente d’agir.</p>
+      <h2>Un golem, <em>quatre classes</em></h2>
+      <p class="lead">Le poing du golem fissure le sol. Choisissez une classe pour voir comment elle réagit à la première frappe.</p>
       <div class="roles" role="group" aria-label="Choisir le point de vue d’une classe">
         <button type="button" data-class="assassin" aria-pressed="true" aria-controls="fiche-assassin"><svg class="icon"><use href="#daggers"/></svg>Assassin</button>
         <button type="button" data-class="tank" aria-pressed="false" aria-controls="fiche-tank"><svg class="icon"><use href="#shield"/></svg>Tank</button>
@@ -216,8 +290,8 @@
         <button type="button" data-class="mage" aria-pressed="false" aria-controls="fiche-mage"><svg class="icon"><use href="#frost"/></svg>Mage</button>
       </div>
       <div class="classbody" aria-live="polite">
-        <article class="sheet" id="fiche-assassin">
-          <figure><svg class="duel" viewBox="0 0 344 180" role="img" aria-label="L’assassin lance ses grappins vers l’épaule, s’élance au-dessus du golem et plonge vers sa nuque." fill="none" stroke="var(--outline)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.15">
+        <article class="sheet" data-role="rogue" id="fiche-assassin">
+          <figure><svg class="duel" viewBox="0 0 344 180" role="img" aria-label="L’Assassin esquive en roulade, lance ses grappins vers l’épaule, s’élance au-dessus du golem et plonge vers sa nuque." fill="none" stroke="var(--outline)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.15">
         <path d="M8 167H331M21 172H68M93 172H141M199 172H281" stroke="var(--line)"/>
         <path d="M80 167 91 152 108 150 122 131 166 145 179 167ZM177 167 190 139 238 131 265 154 288 157 296 167Z" fill="var(--cut)"/>
         <path d="M102 129 111 97 146 82 177 84 206 71 242 77 266 106 255 128 218 151 188 146 165 166 129 151Z" fill="var(--shale)"/>
@@ -243,42 +317,47 @@
         <path d="M183 143 200 131 222 134 247 155 243 167H166L167 157Z" fill="var(--snow)"/>
         <path d="M183 143 211 147 226 166M211 147 222 134M179 166 184 154 197 151M199 165 200 155"/>
         <path d="M288 167 302 151 315 156 321 167ZM72 166 77 159 84 166ZM298 122 291 130 296 138 303 131Z" fill="var(--cut)"/>
-        <path d="M46 141C16 39 134 -6 218 16" stroke="var(--blueprint)" stroke-width="2" stroke-dasharray="4.3 5.3"/>
+        <path id="swing-path" d="M46 141C16 39 134 -6 218 16" stroke="var(--blueprint)" stroke-width="2" stroke-dasharray="4.3 5.3"/>
         <path d="M60 54 73 49 71 62M208 6 221 17 207 22" stroke="var(--blueprint)" stroke-width="1.9"/>
-        <path d="M50 145 205 100M50 150 219 108" stroke="var(--paper)" stroke-width="3.6"/>
+        <g class="anchor-lines"><path d="M50 145 205 100M50 150 219 108" stroke="var(--paper)" stroke-width="3.6"/>
         <path d="M50 145 205 100M50 150 219 108" stroke="var(--blueprint)" stroke-width="1.6"/>
         <circle cx="205" cy="100" r="3.4" fill="var(--crystal)" stroke="var(--blueprint)"/>
         <circle cx="219" cy="108" r="3.4" fill="var(--crystal)" stroke="var(--blueprint)"/>
-        <g transform="translate(43 148)" stroke="var(--ink)" stroke-width="1.45">
+        </g>
+        <g class="at-rest"><g transform="translate(43 148)" stroke="var(--ink)" stroke-width="1.45">
           <path d="M-5-7 0-13 5-10 5-5 1-3 -5-5Z M-4-4 2-4 3 2 -3 8 -8 6Z" fill="var(--ink)"/>
           <path d="M-5 6 -8 13 -15 17M-3 6 4 9 6 17M-1-2 8-4 12-4M-2 0 5 4 12 2" stroke-width="3.1"/>
           <path d="M-3-5 -14-2 -24-7 -18 1 -11 4 -3-1Z" fill="var(--crystal)" stroke="var(--blueprint)"/>
         </g>
-        <g transform="translate(247 28) rotate(-17)" stroke="var(--ink)" stroke-width="2">
+        </g>
+        <g transform="translate(42 157)"><g class="rolling"><use href="#rolling"/></g></g>
+        <g transform="translate(247 28)"><g id="airborne"><g transform="rotate(-17)" stroke="var(--ink)" stroke-width="2">
           <path d="M-13 1 -10-6 -4-6 -2 0 -7 5 -12 5Z M-5 2 1-4 11-2 8 6 0 7Z" fill="var(--ink)"/>
           <path d="M7 2 13-7 23-5M8 3 19 5 29 1M-2 3 -6 10 -16 12M-2 1 -9-7 -18-9" stroke-width="3.7"/>
           <path d="M-2 0 4-10 14-14 3-14 -4-7Z" fill="var(--crystal)" stroke="var(--blueprint)"/>
           <path d="M-15 9 -34 17 -16 14Z M-18-11 -29-2 -15-8Z" fill="var(--warm)" stroke="var(--copper)" stroke-width="1.2"/>
         </g>
+        </g></g>
         <path d="M223 52 210 66M211 58 210 66 218 64" stroke="var(--copper)" stroke-width="2.1"/>
-        <circle cx="203" cy="74" r="9" stroke="var(--copper)" stroke-width="1.8" fill="var(--paper)"/>
+        <circle class="weak-spot" cx="203" cy="74" r="9" stroke="var(--copper)" stroke-width="1.8" fill="var(--paper)"/>
         <circle cx="203" cy="74" r="4" fill="var(--heat)" stroke="var(--copper)"/>
         <path d="M194 74H190M216 74H212M203 61V65M203 83V87" stroke="var(--copper)" stroke-width="1.6"/>
       </svg>
             <figcaption class="key"><span>Grappins</span><span class="trail">Trajectoire</span><span class="point">Nuque</span></figcaption>
+            <button type="button" class="demo" id="show-dodge"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Roulade et grappins</button>
           </figure>
           <div>
-            <p class="tag">Mobilité aérienne · Dégâts ciblés</p>
+            <p class="tag">Roulade · Grappins · Dégâts ciblés</p>
             <h3>Frapper la nuque en plein vol</h3>
-            <p>La nuque est réservée à l’Assassin. Ses deux grappins lui permettent d’utiliser les mouvements du géant pour prendre de la hauteur.</p>
+            <p>Seul l’Assassin peut frapper la <b>nuque</b>. Ses deux grappins le propulsent dans les airs quand le géant se redresse.</p>
             <ol>
-              <li><b>Ancrage.</b> Esquivez le poing, puis visez l’épaule.</li>
-              <li><b>Élan.</b> Laissez le golem se redresser et lâchez les câbles au bon moment.</li>
-              <li><b>Exécution.</b> Passez derrière sa tête et déclenchez vous-même la frappe. Sur un golem affaibli, elle peut porter le coup de grâce.</li>
+              <li><b>Roulade.</b> Esquivez sur le côté au moment où le poing s’abat.</li>
+              <li><b>Grappins.</b> Visez l’épaule, laissez le géant vous soulever et lâchez les câbles au sommet de votre trajectoire.</li>
+              <li><b>Exécution.</b> Passez derrière sa tête et déclenchez la frappe. Sur un golem affaibli, elle peut porter le coup de grâce.</li>
             </ol>
           </div>
         </article>
-        <article class="sheet" id="fiche-tank" hidden>
+        <article class="sheet" data-role="tank" id="fiche-tank" hidden>
           <figure><svg class="duel diagram" viewBox="0 0 396 220" role="img" aria-label="Trois directions de garde à la souris. Bloquer à gauche, en haut ou à droite selon la provenance du coup." stroke="var(--outline)" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
     <path d="M48 154A150 150 0 0 1 348 154M92 154A106 106 0 0 1 304 154" stroke="var(--line)" stroke-dasharray="3 6"/>
     <path d="M146 116 93 71M250 116 303 71M198 77V31" stroke="var(--copper)" stroke-width="3"/>
@@ -286,11 +365,12 @@
     <g fill="currentColor" stroke="none" text-anchor="middle" font-size="13" font-weight="650">
       <text x="54" y="58">Gauche</text><text x="198" y="17">Haut</text><text x="342" y="58">Droite</text>
     </g>
-    <path d="M149 99 198 82 247 99 243 154 Q235 184 198 204Q161 184 153 154Z" fill="var(--warm)" stroke="var(--copper)" stroke-width="2"/>
+    <g class="guard"><path d="M149 99 198 82 247 99 243 154 Q235 184 198 204Q161 184 153 154Z" fill="var(--warm)" stroke="var(--copper)" stroke-width="2"/>
     <path d="M158 105 198 91 238 105 234 154Q226 177 198 193 Q170 177 162 154Z" fill="var(--paper)" stroke="var(--copper)"/>
     <path d="M198 91 238 105 234 154Q226 177 198 193Z" fill="var(--warm)" stroke="var(--copper)"/>
     <path d="M198 109 217 138 198 169 179 138Z" fill="var(--gold)" stroke="var(--copper)"/>
     <path d="M198 122 209 138 198 155 187 138Z" fill="var(--paper)" stroke="var(--copper)"/>
+    </g>
     <path d="M61 182H136M260 182H335" stroke="var(--line)"/>
     <use href="#raid-knight" transform="translate(94 181) scale(1.05)"/>
     <g transform="translate(297 184) rotate(34)" stroke="var(--copper)"><path d="M-4-15 -4-67 0-82 4-67 4-15Z" fill="var(--warm)"/><path d="M0-15V-68M-12-15H12M0-15V1" stroke-width="2.5"/></g>
@@ -300,22 +380,22 @@
           <div>
             <p class="tag">Parade directionnelle · Menace</p>
             <h3>Garder le golem face à soi</h3>
-            <p>La provocation attire son attention. Maintenez le clic droit pour lever le bouclier, puis orientez la souris à gauche, à droite ou vers le haut selon la frappe. La caméra suit le boss pendant la garde.</p>
+            <p>Provoquez le golem. Maintenez le <b>clic droit</b> et déplacez la souris vers la frappe, à gauche, à droite ou en haut. La caméra reste sur le boss.</p>
             <p><b>Bouclier à deux mains.</b> Encaissez les coups les plus lourds et gagnez de la menace en parant au dernier instant.</p>
-            <p><b>Épée et bouclier.</b> Après une parade, attaquez au clic gauche l’arrière de la cheville, l’équivalent du tendon d’Achille. Le géant peut tomber brièvement à genoux. L’Assassin a alors une ouverture.</p>
+            <p><b>Épée et bouclier.</b> Après la parade, frappez le tendon d’Achille au clic gauche. Si le géant tombe à genoux, l’Assassin a une ouverture.</p>
           </div>
         </article>
-        <article class="sheet" id="fiche-soigneur" hidden>
+        <article class="sheet" data-role="heal" id="fiche-soigneur" hidden>
           <figure><svg class="duel diagram" viewBox="0 0 396 220" role="img" aria-label="Le Soigneur utilise alternativement un faisceau de soin et un faisceau de renforcement." stroke="var(--outline)" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
     <path d="M16 96H380M16 201H380" stroke="var(--line)"/>
     <g fill="currentColor" text-anchor="middle" stroke="none" font-size="13" font-weight="650">
       <text x="198" y="31">Soin · clic gauche</text>
       <text x="198" y="141">Amplification · clic droit</text>
     </g>
-    <path d="M95 50 Q162 77 218 55 T302 64" stroke="var(--aid)" stroke-width="4"/>
+    <path class="heal-ray" pathLength="1" d="M95 50 Q162 77 218 55 T302 64" stroke="var(--aid)" stroke-width="4"/>
     <path d="M95 56 Q162 83 218 61 T302 70" stroke="var(--aid)" stroke-dasharray="3 6"/>
     <use href="#raid-cross" x="143" y="44"/><use href="#raid-cross" x="237" y="76"/>
-    <path d="M95 157C170 157 184 202 303 157" stroke="var(--copper)" stroke-width="4"/>
+    <path class="buff-ray" pathLength="1" d="M95 157C170 157 184 202 303 157" stroke="var(--copper)" stroke-width="4"/>
     <path d="M95 162C170 162 184 207 303 162" stroke="var(--copper)" stroke-dasharray="3 6"/>
     <path d="m166 161 7-7 7 7m38 4 7-7 7 7" stroke="var(--copper)" stroke-width="2.5"/>
     <use href="#raid-healer" transform="translate(54 94) scale(1.3)"/>
@@ -328,12 +408,12 @@
           <div>
             <p class="tag">Mobilité · Soutien continu</p>
             <h3>Changer de cible au bon instant</h3>
-            <p>Visez un allié. Le <b>clic gauche</b> maintient un soin qui restaure ses PV. Le <b>clic droit</b> le renforce à la place. Le Soigneur peut se propulser vers un partenaire pour suivre l’action.</p>
-            <p>Renforcez la résistance du Tank avant l’impact. Après le choc, soignez-le si nécessaire. Dès que la nuque s’ouvre, passez sur l’Assassin pour amplifier ses dégâts.</p>
-            <p>Les PV, la menace et l’icône du bonus au-dessus des alliés guident ces choix. Les soins génèrent aussi de la menace.</p>
+            <p>Propulsez-vous vers un allié. Maintenez le <b>clic gauche pour le soigner</b> ou le <b>clic droit pour le renforcer</b>.</p>
+            <p>Renforcez la <b>résistance du Tank</b> avant le choc. Soignez-le si nécessaire, puis amplifiez les <b>dégâts de l’Assassin</b> quand la nuque est exposée.</p>
+            <p>Surveillez les PV, les bonus et la menace de chacun. Vos soins peuvent aussi attirer le golem.</p>
           </div>
         </article>
-        <article class="sheet" id="fiche-mage" hidden>
+        <article class="sheet" data-role="mage" id="fiche-mage" hidden>
           <figure><svg class="duel diagram" viewBox="0 0 396 220" role="img" aria-label="Zones de gel possibles sur le golem, limitées aux épaules, coudes, genoux et chevilles." stroke="var(--outline)" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
     <use href="#golem-plate" x="67" y="4" width="270" height="212"/>
     <g stroke="var(--crystal)" stroke-width="1.75"><path d="M65 47 H100L143 73M65 122H94L119 115M332 114H312L231 136M331 178H298L233 161"/></g>
@@ -350,30 +430,30 @@
           <div>
             <p class="tag">Sorts de zone · Contrôle</p>
             <h3>Ralentir le geste du géant</h3>
-            <p>Le Mage élimine les groupes dans les salles et les sbires invoqués par le boss. Il fait moins de dégâts qu’un Assassin sur une seule cible, mais peut dépasser tout le groupe sur une vague.</p>
+            <p>Les <b>sorts de zone</b> éliminent les groupes et les sbires invoqués. Le Mage fait moins de dégâts que l’Assassin sur une seule cible, mais peut le dépasser sur une vague.</p>
             <p><b>Épaule et coude.</b> Le gel ralentit la préparation ou le mouvement du poing. Le Tank gagne du temps pour parer.</p>
             <p><b>Genou et cheville.</b> Le gel freine les pas et les rotations. Les alliés peuvent esquiver ou contourner le golem. Chaque sbire touché peut aussi se retourner contre le Mage.</p>
           </div>
         </article>
       </div>
       <div class="detailwrap">
-        <details data-specific="assassin">
+        <details data-role="rogue" data-specific="assassin">
           <summary>Que se passe-t-il si le golem voit l’Assassin ?</summary>
-          <p>Avec l’aggro, foncer sur sa nuque est dangereux. Le golem tourne la tête et ouvre la main pour saisir l’Assassin. Celui-ci peut couper ses câbles et esquiver. S’il insiste, la prise et la projection au sol pourraient lui coûter 50 à 70 % de ses PV. Cette fourchette reste à tester.</p>
-          <p>En solo, le golem reste concentré sur l’Assassin. Il faut provoquer une frappe lourde et l’esquiver. Pendant que son poing reste coincé dans la pierre, le géant ne peut pas attraper le joueur.</p>
+          <p>Avec l’aggro, foncer sur sa nuque est dangereux. Le golem tourne la tête et ouvre la main pour saisir l’Assassin. Il peut encore couper ses câbles et faire une roulade à l’atterrissage. S’il insiste, la prise et la projection au sol pourraient lui coûter <b>50 à 70 % de ses PV</b>. Cette fourchette reste à tester.</p>
+          <p>En solo, le golem reste concentré sur l’Assassin. Provoquez une frappe lourde et évitez-la avec une <b>roulade latérale</b>. Pendant que son poing reste coincé dans la pierre, le géant ne peut pas attraper le joueur.</p>
         </details>
-        <details data-specific="tank" hidden>
+        <details data-role="tank" data-specific="tank" hidden>
           <summary>Que change le timing d’une parade ?</summary>
-          <p>Une mauvaise direction laisse passer le coup. Trop tôt, le blocage consomme de l’endurance. Trop tard, le Tank subit une partie des dégâts. Une parade parfaite annule l’impact et augmente fortement la menace. Les parades parfaites consécutives aident à conserver l’aggro.</p>
+          <p>Une mauvaise direction laisse passer le coup. Trop tôt, le blocage consomme de l’endurance. Trop tard, le Tank subit une partie des dégâts. Une <b>parade parfaite</b> annule l’impact et augmente fortement la menace. Les parades parfaites consécutives aident à conserver l’aggro.</p>
           <p>Parmi les pistes à tester figurent l’esquive avec Espace, des feintes du golem, le recul du bouclier, le choc métallique et une brève résistance aux mises à terre successives.</p>
         </details>
-        <details data-specific="soigneur" hidden>
+        <details data-role="heal" data-specific="soigneur" hidden>
           <summary>Comment jouer Soigneur en solo ?</summary>
-          <p>Une piste reste à tester. Une amulette pourrait convertir les soins excédentaires en onde offensive. Bien esquiver permettrait de rester à pleine vie et de charger l’onde avec le sort de soin.</p>
+          <p>Une piste reste à tester. Une amulette pourrait convertir les soins excédentaires en <b>onde offensive</b>. Bien esquiver permettrait de rester à pleine vie et de charger l’onde avec le sort de soin.</p>
         </details>
-        <details data-specific="mage" hidden>
+        <details data-role="mage" data-specific="mage" hidden>
           <summary>Comment coordonner le Mage et le Soigneur ?</summary>
-          <p>Quand le golem invoque une vague, le Soigneur peut amplifier la puissance magique du Mage. Ce choix accélère le nettoyage de la salle mais prive temporairement le Tank du bonus de résistance.</p>
+          <p>Quand le golem invoque une vague, le Soigneur peut <b>amplifier la puissance magique du Mage</b>. Ce choix accélère le nettoyage de la salle mais prive temporairement le Tank du bonus de résistance.</p>
         </details>
         <details><summary>Deux autres classes à l’étude</summary>
           <p><b>Guerrier.</b> Des gantelets de rupture pourraient fissurer le plastron sur une frappe chargée, avant un second coup sur le cœur.</p>
@@ -384,20 +464,23 @@
   </section>
   <section class="wrap chapter" id="aggro">
     <p class="label">03 <span></span> Coopération</p>
-    <h2>Qui a l’aggro du golem ?</h2>
-    <p class="lead">Le joueur qui a l’aggro est la cible du boss. Les dégâts, les soins et les parades génèrent de la menace. Le Tank peut provoquer le golem pour attirer son attention. Une fois la provocation terminée, le golem prépare son prochain coup contre le joueur en tête de la jauge.</p>
+    <h2>Qui a <em>l’aggro</em> du golem ?</h2>
+    <p class="lead">Les dégâts, les soins et les parades génèrent de la <b>menace</b>. Tant que sa provocation tient, le <b data-role="tank">Tank</b> attire le golem. Quand elle expire, le boss cible le joueur en tête de la jauge.</p>
     <div class="controls">
       <div class="control"><span class="tip">Groupe</span><div class="choice" role="group" aria-label="Composition du groupe">
         <button type="button" data-team="1" aria-pressed="false">Solo</button>
         <button type="button" data-team="2" aria-pressed="false">Duo</button>
-        <button type="button" data-team="3" aria-pressed="true">Trio</button>
-        <button type="button" data-team="4" aria-pressed="false">À quatre</button>
+        <button type="button" data-team="3" aria-pressed="false">Trio</button>
+        <button type="button" data-team="4" aria-pressed="true">À quatre</button>
       </div></div>
       <div class="control"><span class="tip">Moment du combat</span><div class="choice" role="group" aria-label="Moment du combat">
         <button type="button" data-moment="0" aria-pressed="false">Préparation</button>
         <button type="button" data-moment="1" aria-pressed="true">Impact</button>
         <button type="button" data-moment="2" aria-pressed="false">Riposte</button>
       </div></div>
+      <button id="play-raid" type="button" aria-controls="raid-drawing threat tactics">
+        <svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Animer le combat</span>
+      </button>
     </div>
     <div class="arena">
       <div class="arena-art">
@@ -483,20 +566,21 @@
   </g>
   <g id="raid-main"><use href="#raid-stone" transform="translate(339 188) scale(1.13) translate(-185 -167)"/></g>
   <use id="raid-tank" href="#raid-knight" transform="translate(166 188) scale(1.06)"/>
+  <g transform="translate(90 166) scale(2.15)"><g id="raid-roll" class="rolling"><use href="#rolling"/></g></g>
   <g id="raid-slam" stroke="var(--alert)" stroke-width="2.3">
     <path d="M202 123 217 141 214 126 M213 159 227 165 218 175M211 175 196 183M182 118 188 99 194 122M228 107 224 129 236 117"/>
   </g>
   <g id="raid-flight">
     <path id="raid-arc" d="M553 167Q576 45 463 31" stroke="var(--blueprint)" stroke-width="2.4" stroke-dasharray="5 6"/>
     <path id="raid-cable" d="M427 42 378 113M433 45 394 118" stroke="var(--blueprint)" stroke-width="1.75"/>
-    <g transform="translate(433 30) scale(1.29)">
+    <g transform="translate(433 30)"><g id="raid-air"><g transform="scale(1.29)">
       <g transform="rotate(-15)" stroke="var(--ink)" stroke-width="2">
           <path d="M-13 1 -10-6 -4-6 -2 0 -7 5 -12 5Z M-5 2 1-4 11-2 8 6 0 7Z" fill="var(--ink)"/>
           <path d="M7 2 13-7 23-5M8 3 19 5 29 1M-2 3 -6 10 -16 12M-2 1 -9-7 -18-9" stroke-width="3.7"/>
           <path d="M-2 0 4-10 14-14 3-14 -4-7Z" fill="var(--crystal)" stroke="var(--blueprint)"/>
           <path d="M-15 9 -34 17 -16 14Z M-18-11 -29-2 -15-8Z" fill="var(--warm)" stroke="var(--copper)" stroke-width="1.2"/>
         </g>
-    </g>
+    </g></g></g>
     <path d="M406 55 379 74M382 62 379 74 392 76" stroke="var(--blueprint)" stroke-width="2.5"/>
     <circle cx="360" cy="83" r="8" fill="var(--paper)" stroke="var(--blueprint)" stroke-width="2"/>
     <circle cx="360" cy="83" r="3.5" fill="var(--crystal)" stroke="var(--blueprint)"/>
@@ -531,7 +615,7 @@
     </div>
     <div class="risk" hidden id="raid-risk">
       <label><input id="raid-extra" type="checkbox" checked> L’Assassin tente un coup supplémentaire</label>
-      <span>Observez qui devient la prochaine cible.</span>
+      <span id="consequence" aria-live="polite"></span>
     </div>
     <dl id="tactics" aria-live="polite">
       <dt data-role="tank">Tank</dt><dd data-role="tank" id="raid-tank-move"></dd>
@@ -540,7 +624,7 @@
       <dt data-role="mage">Mage</dt><dd data-role="mage" id="raid-mage-move"></dd>
     </dl>
     <details><summary>Comment lire la jauge de menace ?</summary>
-      <p>En combat, la jauge sous la barre de vie du boss indique à tout le groupe qui a l’aggro. Le joueur en tête vaut 100 %. Si l’Assassin est à 92 %, un gros coup risque de le faire passer devant le Tank. En groupe, choisissez « Riposte » puis cochez ou décochez le coup supplémentaire pour comparer les deux scénarios.</p>
+      <p>La jauge sous les PV du boss indique à tous qui a l’aggro. Le premier vaut <b>100 %</b>. À <b>92 %</b>, l’Assassin risque de dépasser le Tank en frappant de nouveau. En groupe, choisissez « Riposte » et comparez les deux options.</p>
       <p>Un équipement pourrait modifier cette prise de risque. L’Assassin pourrait, par exemple, sacrifier 10 % de dégâts pour produire 30 % de menace en moins. Ces chiffres restent à tester.</p>
     </details>
     <details><summary>Peut-on jouer sans Tank ni Soigneur ?</summary>
@@ -549,15 +633,15 @@
   </section>
   <section class="shade" id="suite"><div class="wrap chapter">
     <p class="label">04 <span></span> Direction du projet</p>
-    <h2>Une aventure d’abord jouable en solo</h2>
-    <p class="lead">Le jeu est en phase de conception. Chaque étape doit avoir un intérêt à elle seule. La suite dépendra des essais et de l’accueil des joueurs.</p>
+    <h2>Une aventure d’abord jouable <em>en solo</em></h2>
+    <p class="lead">Le jeu est <b>en conception</b>. Chaque étape doit pouvoir se jouer pour elle-même. La suite dépendra des essais et de l’accueil des joueurs.</p>
     <ol class="road">
-      <li><h3>RPG solo</h3><p>Un village, des ressources, un équipement qui évolue et un premier donjon hors ligne.</p></li>
+      <li><h3>RPG solo</h3><p>Tester le premier étage hors ligne, du village à l’ouverture de la porte dimensionnelle.</p></li>
       <li><h3>Coopération</h3><p>Retourner dans le même donjon à plusieurs et coordonner les classes.</p></li>
       <li><h3>Échanges et PvP</h3><p>Envisager le commerce entre joueurs et les combats compétitifs.</p></li>
       <li><h3>MMO éventuel</h3><p>Explorer un monde persistant si la communauté et les moyens du studio le permettent.</p></li>
     </ol>
-    <details><summary>Quels choix restent ouverts ?</summary><p>La vue à l’épaule est retenue pour le Tank. La caméra des autres classes, la direction artistique, les valeurs de dégâts, les bonus, la durée de la provocation et l’équilibre en solo restent à tester. Les illustrations présentent une proposition d’univers.</p></details>
+    <details><summary>Quels choix restent ouverts ?</summary><p>Le thème, les monstres et les ressources des étages suivants restent à définir. La vue à l’épaule est retenue pour le Tank. La caméra des autres classes, la direction artistique, les valeurs de dégâts, les bonus, la durée de la provocation et l’équilibre en solo restent à tester. Les illustrations présentent une proposition d’univers.</p></details>
   </div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="/"><img src="/launcher/mark.svg" alt="" width="30" height="30">OHIHO</a><a href="#haut">Retour en haut ↑</a></div></footer>
