@@ -346,11 +346,11 @@ h1{font-size:clamp(50px,5.78vw,96px);letter-spacing:-.05em}
   #gate-button{justify-self:center}
 }
 
-/* Quatre portraits, réunis dans une seule image pour charger le groupe d’un coup. */
+/* Les portraits utilisent les illustrations retenues pour chaque classe. */
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.12vw,16px)}
 .roles button{isolation:isolate;position:relative;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:500/756;overflow:hidden;padding:0;border-radius:14px;scroll-margin-top:24px;box-shadow:0 0 0 1px #ffffff38;background:#282640;transition:box-shadow .2s}
 .portrait{position:absolute;top:0;left:-.5%;width:101%;aspect-ratio:500/786;background:url(/plan/aventuriers.webp) var(--slot) 0 / 400% 100% no-repeat;z-index:-1}
-#assassin{--slot:0%}
+#assassin .portrait{background:url(/plan/assassin.webp) center top / 100% auto no-repeat}
 #tank{--slot:33.3333%}
 #soigneuse{--slot:66.6667%}
 #soigneuse .portrait{background-image:url(/plan/soin-originel.webp)}
