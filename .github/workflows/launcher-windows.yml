@@ -81,12 +81,23 @@ jobs:
           Wait-Until { -not (Read-Control checking) }
           $play = Read-Control play
           $tabs = Read-Control tabs
-          if ((Read-Control index) -ne 1 -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Selection initiale incorrecte' }
+          $hasRelease = Test-Path -LiteralPath 'raidup/release.txt'
+          $initial = if ($hasRelease) { 0 } else { 1 }
+          if ((Read-Control index) -ne $initial -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Selection initiale incorrecte' }
           $tabs[0].PerformClick()
           $availability = (Read-Control states)[0].ToString()
           Write-Host ('Etat de RAIDUP | ' + $availability + ' | ' + $play.Text + ' | ' + $play.Enabled)
-          if ($play.Enabled -or $availability -ne 'Pending') { throw 'Le prototype non livre doit rester indisponible' }
-          Write-Host 'RAIDUP en attente de livraison. Aucune proposition de telechargement du kit.'
+          if ($hasRelease) {
+              if (!$play.Enabled -or $availability -ne 'Install') { throw 'RAIDUP doit pouvoir se lancer en un clic' }
+              $deadline.Stop()
+              $raid = $library[0]
+              $expectedVersion = (Get-Content 'raidup/release.txt')[1]
+              $installedExe = $raid.PreparePlay()
+              if ($raid.LocalVersion() -ne $expectedVersion -or $raid.Inspect().ToString() -ne 'CurrentVersion') { throw 'Mauvaise version de RAIDUP' }
+              if ($raid.PreparePlay() -ne $installedExe) { throw 'Installation instable' }
+              Write-Host ('RAIDUP installe et verifie depuis la distribution publique | ' + $expectedVersion)
+              $deadline.Start()
+          } elseif ($play.Enabled -or $availability -ne 'Pending') { throw 'Le prototype non livre doit rester indisponible' }
           (Read-Control about).PerformClick()
           if (!(Read-Control setup).Visible) { throw 'Assistant studio absent' }
           # Run the actual modal dialog without installing Unreal on the CI machine.
@@ -192,3 +203,48 @@ jobs:
           foreach ($process in $testedGames) {
               if (!$process.HasExited) { $process.Kill() }
           }
+      - name: Tester les deux structures d’archive Unreal et le rejet d’un jeu incomplet
+        shell: powershell
+        working-directory: public/launcher
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP 'RAIDUP archive tests'
+          Expand-Archive raidup/studio/lab.zip -DestinationPath $root
+          # Use the shipped packaging logic with a stand-in for Unreal on this VM.
+          $cmd = Get-Content -Raw (Join-Path $root 'Tools\Windows.cmd')
+          $start = $cmd.IndexOf('echo [4/4]')
+          if ($start -lt 0) { throw 'Etape de creation Win64 introuvable' }
+          $header = @'
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          set "ROOT=%CD%"
+          set "BATCH=%CD%"
+          set "PROJECT=%CD%\RAIDUP.uproject"
+          '@
+          $stub = @'
+          @echo off
+          setlocal
+          set "OUT=%OUTPUT%\Archive"
+          if "%SHAPE%"=="nested" set "OUT=%OUT%\Windows"
+          mkdir "%OUT%\RAIDUP\Binaries\Win64"
+          mkdir "%OUT%\Engine\Extras\Redist\en-us"
+          mkdir "%OUT%\RAIDUP\Content\Paks"
+          echo test>"%OUT%\RAIDUP.exe"
+          echo test>"%OUT%\RAIDUP\Binaries\Win64\RAIDUP-Win64-Shipping.exe"
+          echo test>"%OUT%\Engine\Extras\Redist\en-us\vc_redist.x64.exe"
+          if not "%SHAPE%"=="incomplete" for %%i in (pak utoc ucas) do echo test>"%OUT%\RAIDUP\Content\Paks\data.%%i"
+          exit /b 0
+          '@
+          Set-Content -Encoding ascii (Join-Path $root 'RunUAT.bat') $stub
+          Set-Content -Encoding ascii (Join-Path $root 'package.cmd') ($header + "`r`n" + $cmd.Substring($start))
+          foreach ($shape in 'flat','nested','incomplete') {
+              $env:SHAPE = $shape
+              & (Join-Path $root 'package.cmd')
+              if ($shape -eq 'incomplete') {
+                  if ($LASTEXITCODE -ne 5) { throw 'Archive incomplete acceptee' }
+              } elseif ($LASTEXITCODE -ne 0) { throw "Echec du test $shape" }
+              Write-Host "Archive Unreal | $shape OK"
+          }
+          if (@(Get-ChildItem "$root\Builds\Win64-*\Windows\RAIDUP.exe").Count -ne 3) { throw 'Chemin Win64 inattendu' }
+          exit 0
