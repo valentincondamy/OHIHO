@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La tour aux 100 étages · Plan du jeu — OHIHO</title>
-  <meta name="description" content="Explorez la tour aux 100 étages de notre Action-RPG 3D. Découvrez les classes et testez les changements d’aggro face au golem de pierre.">
+  <title>La Tour Céleste · Plan du jeu — OHIHO</title>
+  <meta name="description" content="Gravissez les 100 étages de la Tour Céleste. Découvrez les quatre classes et testez la gestion de la menace face au golem du premier étage.">
   <link rel="canonical" href="https://ohiho.vercel.app/plan">
   <meta property="og:url" content="https://ohiho.vercel.app/plan">
-  <meta property="og:title" content="La tour aux 100 étages · OHIHO">
-  <meta property="og:description" content="Un biome par étage, un boss pour ouvrir la porte. Le plan interactif du prochain Action-RPG du studio OHIHO.">
-  <meta property="og:image" content="https://ohiho.vercel.app/plan/carriere-azur.webp">
-  <meta property="og:image:alt" content="Un aventurier s’élance au grappin vers un golem colossal dans une ancienne carrière.">
+  <meta property="og:title" content="La Tour Céleste · OHIHO">
+  <meta property="og:description" content="100 étages à gravir. Chaque étage abrite un biome, ses monstres et ses ressources. Vainquez le boss pour franchir la porte dimensionnelle.">
+  <meta property="og:image" content="https://ohiho.vercel.app/plan/tour-celeste.webp">
+  <meta property="og:image:alt" content="La Tour Céleste s’élève au-dessus des nuages, entourée d’anneaux dorés.">
   <meta name="theme-color" content="#10101b">
   <link rel="icon" href="/launcher/mark.svg">
   <link rel="preload" href="/launcher/jakarta.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/plan/carriere-azur.webp" as="image">
+  <link rel="preload" href="/plan/tour-celeste.webp" as="image">
   <link rel="stylesheet" href="/plan/plan.css">
   <script defer src="/plan/plan.js"></script>
 </head>
 <body id="haut">
-<a href="#parcours" class="skip">Aller au parcours</a>
+<a href="#parcours" class="skip">Découvrir l’ascension</a>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols" width="0" height="0"><defs>
   <g id="rolling" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="var(--blueprint)">
     <path d="M-7 6Q-11 0-5-7Q0-12 6-7L10-1 6 3 2-1-2 2 0 7Z" fill="var(--ice)"/>
@@ -39,7 +39,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="OHIHO, accueil"><img src="/launcher/mark.svg" alt="" width="34" height="34">OHIHO</a>
-    <nav aria-label="Plan du jeu"><a href="#parcours">Parcours</a><a href="#classes">Classes</a><a href="#aggro">Aggro</a><a href="#suite">La suite</a></nav>
+    <nav aria-label="Plan du jeu"><a href="#parcours">Ascension</a><a href="#classes">Classes</a><a href="#aggro">Aggro</a><a href="#suite">La suite</a></nav>
     <div class="tools">
       <button id="text-size" type="button" aria-label="Grands caractères" aria-pressed="false" title="Agrandir le texte">A+</button>
       <a class="studio" href="/launcher">Launcher <svg class="icon"><use href="#arrow"/></svg></a>
@@ -49,53 +49,30 @@
 </header>
 <main>
   <section class="hero" aria-labelledby="titre">
-    <img class="art" src="/plan/carriere-azur.webp" alt="Sous les remparts d’une cité médiévale, l’Assassin s’élance au grappin vers le golem de la carrière." width="2003" height="785" fetchpriority="high">
+    <img class="art" src="/plan/tour-celeste.webp" alt="La Tour Céleste domine une mer de nuages. Des anneaux dorés entourent sa flèche étoilée." width="2001" height="786" fetchpriority="high">
     <div class="sparks" aria-hidden="true"></div>
     <div class="wrap intro">
       <div class="hero-text">
         <p class="label"><svg class="icon"><use href="#diamond"/></svg> Action-RPG 3D <span>·</span> En conception</p>
-        <h1 id="titre">La tour aux <br><span>100 étages</span></h1>
-        <p class="pitch">Chaque étage a son <strong>biome</strong>, ses monstres et ses ressources. Battez le boss pour ouvrir la <strong>porte dimensionnelle</strong> et monter d’un étage.</p>
+        <h1 id="titre">La Tour <br><span>Céleste</span></h1>
+        <p class="pitch">Gravissez les <strong>100 étages</strong> de la tour. Chacun possède son biome, ses monstres et ses ressources. Vainquez le boss pour ouvrir la <strong>porte dimensionnelle</strong> vers l’étage suivant.</p>
         <div class="actions">
-          <a class="cta" href="#classes">Voir les classes <svg class="icon"><use href="#arrow"/></svg></a>
-          <a class="battle-link" href="#aggro">Explorer le combat</a>
+          <a class="cta" href="#parcours">Explorer la tour <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="battle-link" href="#classes">Voir les classes</a>
         </div>
       </div>
-      <span class="caption">Étage 01 · Le golem de pierre</span>
     </div>
   </section>
   <section class="wrap chapter route" id="parcours">
-    <p class="label">01 <span></span> Progression · Étage 1</p>
-    <h2>Du village au <em>premier donjon</em></h2>
+    <div class="floor">
+      <img src="/plan/carriere-azur.webp" width="2003" height="785" alt="L’Assassin s’élance au grappin vers le golem de pierre au cœur de la carrière.">
+      <div class="floor-intro">
+        <p class="label">Étage 01 <span></span> Donjon</p>
+        <h2>La carrière <br><em>du golem</em></h2>
+        <a href="#aggro">Explorer le combat <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
     <div class="landmarks">
-      <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".92" aria-hidden="true">
-      <path d="M12 108 95 76 189 106V115L108 145 12 116Z" fill="var(--shale)"/>
-      <path d="M12 108 95 76 189 106 108 137Z" fill="color-mix(in srgb,var(--moss) 25%,var(--paper))"/>
-      <path d="M108 137V145M57 123 58 131M159 118V126M32 114 33 122"/>
-      <path d="M90 105 112 112 124 117 138 126 116 134 107 124 89 116 73 112Z" fill="var(--warm)" stroke="var(--copper)"/>
-      <use href="#oh-pine" transform="translate(40 86) scale(1.13)"/>
-      <use href="#oh-pine" transform="translate(163 96) scale(1.12)"/>
-      <use href="#oh-pine" transform="translate(175 104) scale(.72)"/>
-      <path d="M43 69 83 39 143 57V99L101 113 43 97Z" fill="var(--snow)"/>
-      <path d="M43 69 101 85V113L43 97Z" fill="var(--cut)"/>
-      <path d="M43 74 100 90M44 91 101 106M50 72V99M92 82V110M51 79 65 96M90 89 77 102" />
-      <path d="M34 70 68 31 130 45 97 88Z" fill="var(--crystal)" stroke="var(--blueprint)"/>
-      <path d="M43 59 105 77M51 50 114 68M60 40 122 56M82 34 49 73M102 39 68 79M117 42 86 83" stroke="var(--blueprint)"/>
-      <path d="M97 88 130 45 154 71 148 74 130 55 103 89Z" fill="var(--blueprint)" stroke="var(--blueprint)"/>
-      <path d="M75 43V23L83 20 91 22V45L84 48Z" fill="var(--shale)"/>
-      <path d="M75 23 84 26 91 22M84 26V48M109 87 143 77M130 57V78M108 89V111" />
-      <path d="M116 108V91Q119 81 129 84L133 88V103Z" fill="var(--outline)"/>
-      <path d="M61 94V80L73 83V97ZM132 74V66L137 72Z" fill="var(--gold)"/>
-      <path d="M130 45V10" stroke="var(--outline)" stroke-width="1.6"/>
-      <path d="M130 10 153 15 145 20 153 27 130 23Z" fill="var(--heat)" stroke="var(--copper)"/>
-      <use href="#oh-pine" transform="translate(32 109) scale(.86)"/>
-      <path d="M50 115 56 109 64 111 68 118 58 120Z" fill="var(--snow)"/>
-      <path d="M143 117V89M135 93 150 89 155 92 150 98 135 101Z" fill="var(--warm)" stroke="var(--copper)"/>
-    </svg><figcaption>
-        <h3><button type="button" aria-expanded="false" aria-controls="etape-1">Le village<span aria-hidden="true"></span></button></h3>
-        <p>Les aventuriers humains partent tous du même village.</p>
-        <p id="etape-1" class="step-more" hidden>Choisissez votre classe et essayez vos premières compétences avant de partir.</p>
-      </figcaption></figure>
       <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".92" aria-hidden="true">
       <defs>
         <g id="oh-pine">
@@ -145,9 +122,9 @@
       <use href="#oh-glint" color="var(--blueprint)" x="55" y="24"/><use href="#oh-glint" color="var(--blueprint)" x="110" y="34"/>
       <path d="M33 112 30 107M35 113 37 106M171 102 172 97M174 103 177 100" stroke="var(--jade)" stroke-width="1.4"/>
     </svg><figcaption>
-        <h3><button type="button" aria-expanded="false" aria-controls="etape-2">Les premiers monstres<span aria-hidden="true"></span></button></h3>
-        <p>Battez les monstres pour récolter de l’or et des matériaux.</p>
-        <p id="etape-2" class="step-more" hidden>Revenez chasser près du village pour trouver les composants qui vous manquent.</p>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-1">Les monstres<span aria-hidden="true"></span></button></h3>
+        <p>Combattez les monstres du premier étage pour récolter de l’or et des matériaux.</p>
+        <p id="etape-1" class="step-more" hidden>Chaque biome fournit des ressources différentes. Revenez dans la carrière si une recette exige ses cristaux.</p>
       </figcaption></figure>
       <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".96" aria-hidden="true">
       <path d="M14 109 96 81 186 106 186 114 103 144 14 117Z" fill="var(--shale)"/>
@@ -178,9 +155,9 @@
       <use href="#oh-glint" x="42" y="30" color="var(--copper)"/><use href="#oh-glint" x="72" y="49" color="var(--copper)"/>
       <g fill="var(--warm)" stroke="var(--copper)"><path d="M25 109 27 101 43 96 61 101 63 109 47 115Z"/><path d="M27 101 46 106 61 101M46 106 47 115"/><path d="M135 117 137 110 154 104 168 108 170 115 151 122Z"/><path d="M137 110 151 114 168 108M151 114V122"/></g>
     </svg><figcaption>
-        <h3><button type="button" aria-expanded="false" aria-controls="etape-3">L’atelier<span aria-hidden="true"></span></button></h3>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-2">L’atelier<span aria-hidden="true"></span></button></h3>
         <p>Fabriquez vos armes et vos armures avec votre butin.</p>
-        <p id="etape-3" class="step-more" hidden>Un Tank peut opter pour un grand bouclier ou garder une main libre pour son épée.</p>
+        <p id="etape-2" class="step-more" hidden>Un Tank peut opter pour un grand bouclier ou garder une main libre pour son épée.</p>
       </figcaption></figure>
       <figure><svg id="golem-plate" class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".95" aria-hidden="true">
       <defs>
@@ -222,9 +199,9 @@
       <path d="M100 48V58M100 16 104 22 100 28 96 22Z" fill="var(--boss)" stroke="var(--vein)"/>
       <path d="M9 73 12 58 19 67 17 76ZM177 55 185 40 189 52 182 61ZM25 38 25 31 32 34 31 41Z" fill="var(--soft)" stroke="var(--vein)"/>
     </svg><figcaption>
-        <h3><button type="button" aria-expanded="false" aria-controls="etape-4">La carrière<span aria-hidden="true"></span></button></h3>
-        <p>Traversez le donjon et affrontez le golem, seul ou en groupe.</p>
-        <p id="etape-4" class="step-more" hidden>Esquivez ses frappes lourdes. Son poing se coince dans la pierre et vous laisse une ouverture.</p>
+        <h3><button type="button" aria-expanded="false" aria-controls="etape-3">Le boss d’étage<span aria-hidden="true"></span></button></h3>
+        <p>Affrontez le golem de pierre en solo ou en groupe pour accéder au deuxième étage.</p>
+        <p id="etape-3" class="step-more" hidden>Esquivez ses frappes lourdes. Son poing se coince dans la pierre et vous laisse une ouverture.</p>
       </figcaption></figure>
     </div>
     <div class="loop"><span>Les <strong>fragments du golem</strong> débloquent de nouvelles recettes à l’atelier.</span></div>
@@ -275,7 +252,7 @@
       <button type="button" id="gate-button"><span>Vaincre le golem</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
     <details>
-      <summary>Qu’est-ce qu’on garde après le donjon ?</summary>
+      <summary>Que garde-t-on en changeant d’étage ?</summary>
       <p>Le personnage conserve <b>ses niveaux, son or, ses ressources et ses équipements</b>. On peut revenir chercher le composant rare d’une recette, changer d’équipement ou s’entraîner à vaincre le boss avec moins d’aide.</p>
       <p>À maîtrise égale, le meilleur équipement donne l’avantage. À équipement égal, la précision, les déplacements et le timing départagent les joueurs. Une esquive réussie peut rendre possible un combat qu’on pensait hors de portée.</p>
       <p><strong>Piste de fabrication.</strong> Des éclats de roche, des cristaux et un cœur de golem rare pourraient servir à forger une panoplie inspirée du boss.</p>
@@ -285,7 +262,7 @@
     <div class="wrap chapter">
       <p class="label">02 <span></span> Classes</p>
       <h2>Un golem, <em>quatre classes</em></h2>
-      <p class="lead">Choisissez un aventurier pour découvrir ses techniques et voir comment il réagit au premier coup du golem.</p>
+      <p class="lead">Choisissez l’un des quatre aventuriers humains pour découvrir ses techniques face au golem.</p>
       <div class="roles" role="group" aria-label="Choisir le point de vue d’une classe">
         <button type="button" id="assassin" data-class="assassin" aria-pressed="true" aria-controls="fiche-assassin" aria-describedby="description-assassin">
           <span class="portrait" aria-hidden="true">
@@ -471,8 +448,8 @@
       </div>
       <div class="detailwrap">
         <details>
-          <summary>À quoi ressemble le monde de la tour ?</summary>
-          <p>Les aventuriers évoluent dans un <b>monde médiéval fantastique en 3D stylisée</b>. Au premier étage, un viaduc relie les remparts de la cité aux falaises de la carrière. Le soleil éclaire les toits bleus et les cristaux violets qui percent la roche.</p>
+          <summary>À quoi ressemble l’intérieur de la Tour Céleste ?</summary>
+          <p>Les aventuriers évoluent dans un <b>monde médiéval fantastique en 3D stylisée</b>. Chaque étage forme un monde à part entière. Dans la carrière du premier étage, un viaduc enjambe les falaises et des cristaux violets percent la roche.</p>
           <p>On doit pouvoir reconnaître les personnages de loin, au mouvement du foulard de l’Assassin ou à la forme du bouclier du Tank. Les sorts ont chacun un tracé distinct. Même quand les quatre aventuriers attaquent, la main du golem et la direction de son coup doivent rester visibles.</p>
         </details>
         <details data-role="rogue" data-specific="assassin">
@@ -676,8 +653,8 @@
     <h2>Une aventure d’abord jouable <em>en solo</em></h2>
     <p class="lead">Le jeu est <b>en conception</b>. Chaque étape doit pouvoir se jouer pour elle-même. La suite dépendra des essais et de l’accueil des joueurs.</p>
     <ol class="road">
-      <li><h3>RPG solo</h3><p>Tester le premier étage hors ligne, du village à l’ouverture de la porte dimensionnelle.</p></li>
-      <li><h3>Coopération</h3><p>Retourner dans le même donjon à plusieurs et coordonner les classes.</p></li>
+      <li><h3>RPG solo</h3><p>Explorer le premier étage hors ligne, vaincre le golem et franchir la porte dimensionnelle.</p></li>
+      <li><h3>Coopération</h3><p>Gravir la tour à plusieurs en combinant les compétences des quatre classes.</p></li>
       <li><h3>Échanges et PvP</h3><p>Envisager le commerce entre joueurs et les combats compétitifs.</p></li>
       <li><h3>MMO éventuel</h3><p>Explorer un monde persistant si la communauté et les moyens du studio le permettent.</p></li>
     </ol>
