@@ -8,7 +8,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 7
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: public/launcher
@@ -39,16 +39,19 @@ jobs:
                   if (& $condition) { return }
                   Start-Sleep -Milliseconds 40
               } until ([DateTime]::UtcNow -gt $end)
-              throw ('État inattendu | ' + (Read-Control state).Text + ' | ' + (Read-Control play).Text)
+              throw ('Etat inattendu | ' + (Read-Control state).Text + ' | ' + (Read-Control play).Text)
           }
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
           $form.Show()
           Wait-Until { -not (Read-Control checking) }
           $play = Read-Control play
           $tabs = Read-Control tabs
-          if ((Read-Control index) -ne 1 -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Sélection initiale incorrecte' }
+          if ((Read-Control index) -ne 1 -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Selection initiale incorrecte' }
           $tabs[0].PerformClick()
-          if ($play.Enabled -or $play.Text -notmatch 'préparation') { throw 'Le prototype non livré doit rester indisponible' }
-          Write-Host 'RAIDUP en attente de livraison. Aucune proposition de téléchargement du kit.'
+          $availability = (Read-Control states)[0].ToString()
+          Write-Host ('Etat de RAIDUP | ' + $availability + ' | ' + $play.Text + ' | ' + $play.Enabled)
+          if ($play.Enabled -or $availability -ne 'Pending') { throw 'Le prototype non livre doit rester indisponible' }
+          Write-Host 'RAIDUP en attente de livraison. Aucune proposition de telechargement du kit.'
           (Read-Control about).PerformClick()
           if (!(Read-Control setup).Visible) { throw 'Assistant studio absent' }
           (Read-Control games).PerformClick()
@@ -56,6 +59,7 @@ jobs:
               $tabs[$n].PerformClick()
               $title = (Read-Control titles)[$n]
               if (!$play.Enabled -or $play.Text -ne 'Jouer') { throw 'Bouton Jouer absent' }
+              Write-Host ('Test de Jouer | ' + $title.Name)
               $play.PerformClick()
               Wait-Until { (Read-Control running) } 95
               $path = Join-Path ($game.GetProperty('Current',$priv).GetValue($title,$null)) $title.Exe
@@ -63,7 +67,7 @@ jobs:
               $key = [IO.Path]::GetFileNameWithoutExtension($path)
               $child = Get-Process -Name $key -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $path }
               if (!$child) { throw 'Processus de jeu absent' }
-              Write-Host ($title.Name + ' lancé en un clic | ' + $child.Id)
+              Write-Host ($title.Name + ' lance en un clic | ' + $child.Id)
               $form.Close()
               $form.Dispose()
               $child | Stop-Process
@@ -74,12 +78,12 @@ jobs:
               $play = Read-Control play
               $tabs = Read-Control tabs
               $tabs[$n].PerformClick()
-              if ($play.Text -ne 'Jouer' -or (Read-Control states)[$n].ToString() -ne 'CurrentVersion') { throw 'Jeu non reconnu à la réouverture' }
-              Write-Host ($title.Name + ' reconnu et à jour')
+              if ($play.Text -ne 'Jouer' -or (Read-Control states)[$n].ToString() -ne 'CurrentVersion') { throw 'Jeu non reconnu a la reouverture' }
+              Write-Host ($title.Name + ' reconnu et a jour')
           }
           $form.Close()
           $form.Dispose()
           $studio = $game.GetMethod('StudioSource').Invoke($null,@($env:RUNNER_TEMP))
           $project = $studio.Sync()
-          if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incomplètes' }
-          Write-Host 'Sources studio reçues et vérifiées. Aucune installation d’outils sur le runner.'
+          if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incompletes' }
+          Write-Host 'Sources studio recues et verifiees. Aucune installation d outils sur le runner.'
