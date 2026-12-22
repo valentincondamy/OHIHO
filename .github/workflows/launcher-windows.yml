@@ -20,15 +20,21 @@ jobs:
           [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
           Add-Type -AssemblyName System.Windows.Forms
           $base = 'https://ohiho.vercel.app/launcher/'
+          $ProgressPreference = 'SilentlyContinue'
           $target = Join-Path $env:RUNNER_TEMP 'OHIHO.exe'
-          Invoke-WebRequest ($base + 'OHIHO.exe') -OutFile $target -UseBasicParsing
-          if ((Get-FileHash $target).Hash -ne (Get-FileHash .\OHIHO.exe).Hash) { throw 'La production ne correspond pas au commit' }
+          $expected = (Get-FileHash .\OHIHO.exe).Hash
+          for ($attempt=0; $attempt -lt 30; $attempt++) {
+              Invoke-WebRequest ($base + 'OHIHO.exe?ci=' + $env:GITHUB_SHA) -OutFile $target -UseBasicParsing
+              if ((Get-FileHash $target).Hash -eq $expected) { break }
+              Start-Sleep -Seconds 5
+          }
+          if ((Get-FileHash $target).Hash -ne $expected) { throw 'La production ne correspond pas au commit' }
           $program = [Reflection.Assembly]::LoadFrom($target)
           $type = $program.GetType('Start',$true)
           $game = $program.GetType('Game',$true)
           # Validate the production installer on a separate clean profile before UI tests.
           $testRoot = Join-Path $env:RUNNER_TEMP 'test-library'
-          $library = $game.GetMethod('Library').Invoke($null,@($testRoot))
+          $library = $game.GetMethod('Library').Invoke($null,[string[]]@([string]$testRoot))
           foreach ($n in 1,2) {
               $product = $library[$n]
               Write-Host ('Verification | ' + $product.Name)
@@ -59,6 +65,7 @@ jobs:
               [Environment]::Exit(2)
           })
           $deadline.Start()
+          [Threading.SynchronizationContext]::SetSynchronizationContext((New-Object Windows.Forms.WindowsFormsSynchronizationContext))
           $form.Show()
           Wait-Until { -not (Read-Control checking) }
           $play = Read-Control play
@@ -103,7 +110,7 @@ jobs:
           $form.Close()
           $form.Dispose()
           $deadline.Stop()
-          $studio = $game.GetMethod('StudioSource').Invoke($null,@($env:RUNNER_TEMP))
+          $studio = $game.GetMethod('StudioSource').Invoke($null,[string[]]@([string]$env:RUNNER_TEMP))
           $project = $studio.Sync()
           if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incompletes' }
           Write-Host 'Sources studio recues et verifiees. Aucune installation d outils sur le runner.'
