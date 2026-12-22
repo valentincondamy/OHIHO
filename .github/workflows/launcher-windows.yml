@@ -79,6 +79,65 @@ jobs:
           Write-Host 'RAIDUP en attente de livraison. Aucune proposition de telechargement du kit.'
           (Read-Control about).PerformClick()
           if (!(Read-Control setup).Visible) { throw 'Assistant studio absent' }
+          # Run the actual modal dialog without installing Unreal on the CI machine.
+          # One negative test covers an absent engine. The other injects a failing
+          # Build.bat in RUNNER_TEMP to verify that the real launch button reaches it.
+          Add-Type -ReferencedAssemblies System.Windows.Forms,System.Drawing,System.Core -TypeDefinition @'
+          using System;
+          using System.Windows.Forms;
+          public static class WizardCheck {
+              public static void Test(Button setup, bool hasFixture) {
+                  string error=null;
+                  bool pressed=false,observed=false;
+                  DateTime limit=DateTime.UtcNow.AddSeconds(55);
+                  using (var timer=new Timer { Interval=125 }) {
+                      timer.Tick+=delegate {
+                          var dlg=Form.ActiveForm;
+                          foreach(Form open in Application.OpenForms)if(open.Controls["BuildAndPlay"]!=null){dlg=open;break;}
+                          if(dlg==null || dlg.Controls["BuildAndPlay"]==null)return;
+                          var go=(Button)dlg.Controls["BuildAndPlay"];
+                          var msg=dlg.Controls["BuildStatus"].Text;
+                          var tools=dlg.Controls["CompilerStatus"].Text;
+                          if(DateTime.UtcNow>limit) {
+                              error="Timeout in OHIHO Studio: "+msg;
+                              Console.Error.WriteLine(error);
+                              Environment.Exit(4);
+                          }
+                          if(!pressed) {
+                              if(tools.StartsWith("Recherche"))return;
+                              Console.WriteLine("Studio probe | "+dlg.Controls["EngineStatus"].Text+" | "+tools);
+                              if(!go.Enabled || !dlg.Controls["ChooseEngine"].Enabled) {
+                                  error="Inactive build or engine picker";timer.Stop();dlg.Close();return;
+                              }
+                              pressed=true;go.PerformClick();return;
+                          }
+                          if(!go.Enabled)return;
+                          bool ok=hasFixture ? msg.Contains("OHIHO_STUDIO_CI") && dlg.Controls["BuildLog"].Enabled
+                                             : msg.Contains("introuvable") && msg.Contains("Choisir UE_5.9");
+                          if (!ok) error="Unexpected studio result: "+msg;
+                          observed=ok;timer.Stop();dlg.Close();
+                      };
+                      timer.Start();setup.PerformClick();
+                  }
+                  if(error!=null || !observed)throw new Exception(error??"Wizard not exercised");
+                  Console.WriteLine(hasFixture?"Studio OK | Build.bat reached, synthetic error shown, log enabled":"Studio OK | Missing engine explained, buttons enabled");
+              }
+          }
+          '@
+          [WizardCheck]::Test((Read-Control setup),$false)
+          $fake = Join-Path $env:RUNNER_TEMP 'Studio Test\UE_5.9'
+          $batch = Join-Path $fake 'Engine\Build\BatchFiles'
+          $bin = Join-Path $fake 'Engine\Binaries\Win64'
+          New-Item -ItemType Directory -Force $batch,$bin | Out-Null
+          Set-Content -Encoding ascii -LiteralPath (Join-Path $fake 'Engine\Build\Build.version') -Value '{"MajorVersion":5,"MinorVersion":9,"PatchVersion":0}'
+          Set-Content -Encoding ascii -LiteralPath (Join-Path $batch 'RunUAT.bat') -Value '@exit /b 3'
+          Set-Content -Encoding ascii -LiteralPath (Join-Path $bin 'UnrealEditor-Cmd.exe') -Value 'not executable'
+          Set-Content -Encoding ascii -LiteralPath (Join-Path $batch 'Build.bat') -Value @('@echo error C1234: OHIHO_STUDIO_CI','@exit /b 2')
+          $env:RAIDUP_ENGINE = $fake
+          [WizardCheck]::Test((Read-Control setup),$true)
+          Remove-Item Env:\RAIDUP_ENGINE
+          $deadline.Stop()
+          $deadline.Start()
           (Read-Control games).PerformClick()
           foreach ($n in 1,2) {
               $tabs[$n].PerformClick()
