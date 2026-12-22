@@ -25,7 +25,7 @@ jobs:
           if (!$downloadName) { throw 'Fichier versionne introuvable sur la page du launcher' }
           $labelVersion = [IO.Path]::GetFileNameWithoutExtension($downloadName).Substring(6)
           $target = Join-Path $env:RUNNER_TEMP $downloadName
-          $expected = (Get-FileHash .\OHIHO.exe).Hash
+          $expected = (Get-FileHash $downloadName).Hash
           for ($attempt=0; $attempt -lt 30; $attempt++) {
               try {
                   Invoke-WebRequest ($base + $downloadName + '?ci=' + $env:GITHUB_SHA) -OutFile $target -UseBasicParsing
@@ -45,13 +45,10 @@ jobs:
           # Validate the production installer on a separate clean profile before UI tests.
           $testRoot = Join-Path $env:RUNNER_TEMP 'test-library'
           $library = $game.GetMethod('Library').Invoke($null,[string[]]@([string]$testRoot))
-          foreach ($n in 1,2) {
-              $product = $library[$n]
-              Write-Host ('Verification | ' + $product.Name)
-              $file = $product.PreparePlay()
-              if (!(Test-Path -LiteralPath $file) -or $product.Inspect().ToString() -ne 'CurrentVersion') { throw 'Installation incomplete' }
-              Write-Host ('Installation validee | ' + $product.Name)
+          if (@($library).Count -ne 1 -or $library[0].Name -ne 'RAIDUP' -or $library[0].Exe -ne 'RAIDUP.exe') {
+              throw 'Catalogue incorrect'
           }
+          Write-Host 'Catalogue OK | RAIDUP uniquement'
           $priv = [Reflection.BindingFlags]'Instance,NonPublic'
           $guest = [Activator]::CreateInstance($type.GetNestedType('Guest','NonPublic'),$true)
           [Windows.Forms.Application]::EnableVisualStyles()
@@ -76,16 +73,28 @@ jobs:
           })
           $deadline.Start()
           [Threading.SynchronizationContext]::SetSynchronizationContext((New-Object Windows.Forms.WindowsFormsSynchronizationContext))
-          $testedGames = @()
+          $screens = Join-Path $env:RUNNER_TEMP 'launcher-screens'
+          New-Item -ItemType Directory -Force $screens | Out-Null
+          function Save-Screen([string]$name) {
+              [Windows.Forms.Application]::DoEvents()
+              $bitmap = New-Object Drawing.Bitmap($form.Width,$form.Height)
+              try {
+                  $form.DrawToBitmap($bitmap,(New-Object Drawing.Rectangle(0,0,$form.Width,$form.Height)))
+                  $bitmap.Save((Join-Path $screens ($name + '.png')),[Drawing.Imaging.ImageFormat]::Png)
+              } finally { $bitmap.Dispose() }
+          }
           $form.Show()
           Wait-Until { -not (Read-Control checking) }
           $play = Read-Control play
-          $tabs = Read-Control tabs
           $hasRelease = Test-Path -LiteralPath 'raidup/release.txt'
-          $initial = if ($hasRelease) { 0 } else { 1 }
-          if ((Read-Control index) -ne $initial -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Selection initiale incorrecte' }
-          $tabs[0].PerformClick()
-          $availability = (Read-Control states)[0].ToString()
+          if (!(Read-Control library).Visible -or (Read-Control software).Visible -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Selection initiale incorrecte' }
+          Save-Screen 'jeux'
+          (Read-Control apps).PerformClick()
+          if (!(Read-Control software).Visible -or $play.Visible -or $form.AcceptButton) { throw 'Onglet logiciels incorrect' }
+          Save-Screen 'logiciels'
+          (Read-Control games).PerformClick()
+          if (!$play.Visible -or !$play.Enabled -or $form.AcceptButton -ne $play) { throw 'Retour aux jeux impossible' }
+          $availability = (Read-Control status).ToString()
           Write-Host ('Etat de RAIDUP | ' + $availability + ' | ' + $play.Text + ' | ' + $play.Enabled)
           if ($hasRelease) {
               if (!$play.Enabled -or $availability -ne 'Install') { throw 'RAIDUP doit pouvoir se lancer en un clic' }
@@ -98,7 +107,6 @@ jobs:
               Write-Host ('RAIDUP installe et verifie depuis la distribution publique | ' + $expectedVersion)
               $deadline.Start()
           } elseif ($play.Enabled -or $availability -ne 'Pending') { throw 'Le prototype non livre doit rester indisponible' }
-          (Read-Control about).PerformClick()
           if (!(Read-Control setup).Visible) { throw 'Assistant studio absent' }
           # Run the actual modal dialog without installing Unreal on the CI machine.
           # One negative test covers an absent engine. The other injects a failing
@@ -163,46 +171,19 @@ jobs:
           [WizardCheck]::Test((Read-Control setup),$true,$labelVersion)
           Remove-Item Env:\RAIDUP_ENGINE
           $deadline.Stop()
-          $deadline.Start()
-          (Read-Control games).PerformClick()
-          foreach ($n in 1,2) {
-              $tabs[$n].PerformClick()
-              $title = (Read-Control titles)[$n]
-              if (!$play.Enabled -or $play.Text -ne 'Jouer') { throw 'Bouton Jouer absent' }
-              Write-Host ('Test de Jouer | ' + $title.Name)
-              $deadline.Stop()
-              $deadline.Start()
-              $play.PerformClick()
-              Wait-Until { (Read-Control running) } 95
-              $path = Join-Path ($game.GetProperty('Current',$priv).GetValue($title,$null)) $title.Exe
-              if (!(Test-Path -LiteralPath $path)) { throw 'Jeu absent' }
-              $key = [IO.Path]::GetFileNameWithoutExtension($path)
-              $child = Get-Process -Name $key -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $path }
-              if (!$child) { throw 'Processus de jeu absent' }
-              Write-Host ($title.Name + ' lance en un clic | ' + $child.Id)
-              # Keep this instance alive while a fresh library reads the same installation.
-              $testedGames += $child
-              $form.Hide()
-              Write-Host ('Ouverture d une autre bibliotheque | ' + $title.Name)
-              $form = [Activator]::CreateInstance($type,$priv,$null,@($guest),$null)
-              $type.GetField('window','Static,NonPublic').SetValue($null,$form)
-              $form.Show()
-              Wait-Until { -not (Read-Control checking) }
-              $play = Read-Control play
-              $tabs = Read-Control tabs
-              $tabs[$n].PerformClick()
-              if ($play.Text -ne 'Jouer' -or (Read-Control states)[$n].ToString() -ne 'CurrentVersion') { throw 'Jeu non reconnu a la reouverture' }
-              Write-Host ($title.Name + ' reconnu et a jour')
-          }
-          $deadline.Stop()
+          $form.Close()
           $studio = $game.GetMethod('StudioSource').Invoke($null,[string[]]@([string]$env:RUNNER_TEMP))
           $project = $studio.Sync()
           if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incompletes' }
           Write-Host 'Sources studio recues et verifiees. Aucune installation d outils sur le runner.'
-          # Stop only the two test players on the disposable VM after all UI assertions.
-          foreach ($process in $testedGames) {
-              if (!$process.HasExited) { $process.Kill() }
-          }
+      - name: Aperçus du launcher sur Windows
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ohiho-windows
+          path: ${{ runner.temp }}/launcher-screens/*.png
+          retention-days: 3
+          if-no-files-found: warn
       - name: Tester les deux structures d’archive Unreal et le rejet d’un jeu incomplet
         shell: powershell
         working-directory: public/launcher
