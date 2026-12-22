@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   async rewrites() {
-    return [{ source: "/launcher", destination: "/launcher/index.html" }];
+    return [
+      { source: "/launcher", destination: "/launcher/index.html" },
+      { source: "/plan", destination: "/plan/index.html" },
+    ];
   },
 };
 
