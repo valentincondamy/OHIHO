@@ -13,13 +13,16 @@ function chooseClass(name) {
   });
   all('[data-specific]').forEach(detail => detail.hidden = detail.dataset.specific !== name);
 }
-classButtons.forEach(button => button.addEventListener('click', () => chooseClass(button.dataset.class)));
+classButtons.forEach(button => button.addEventListener('click', () => {
+  chooseClass(button.dataset.class);
+  history.replaceState(history.state, '', '#' + button.id);
+}));
 
 // Trois instants illustrés d'un même combat. Les nombres sont des exemples de lecture du HUD.
 const teamButtons = all('[data-team]');
 const momentButtons = all('[data-moment]');
 const moments = ['Préparation', 'Impact', 'Riposte'];
-const roles = { tank: 'Tank', rogue: 'Assassin', heal: 'Soigneur', mage: 'Mage' };
+const roles = { tank: 'Tank', rogue: 'Assassin', heal: 'Soigneuse', mage: 'Mage' };
 const groups = [[], ['rogue'], ['tank','rogue'], ['tank','rogue','heal'], ['tank','rogue','heal','mage']];
 let team = 4;
 let moment = 1;
@@ -97,7 +100,7 @@ function tactics(switched) {
     rogue: switched ? 'Le golem a survécu au deuxième coup. Vous avez l’aggro. Coupez les câbles et esquivez sa main avec une roulade dès que vous touchez le sol.'
       : 'Vous frappez la nuque une fois et décrochez. Le Tank garde l’aggro et vous pouvez préparer le passage suivant.',
     heal: switched ? 'Interrompez l’amplification. Rejoignez l’Assassin pour le soigner dès qu’il est hors de portée de la main.'
-      : full ? 'Si le Tank est en sécurité, amplifiez le Mage pendant la prochaine vague de sbires.' : 'Revenez vers le Tank. Restaurez ses PV avant le prochain impact et surveillez la menace de vos soins.',
+      : full ? 'Si le Tank est en sécurité, amplifiez la Mage pendant la prochaine vague de sbires.' : 'Revenez vers le Tank. Restaurez ses PV avant le prochain impact et surveillez la menace de vos soins.',
     mage: switched ? 'Gelez le coude du golem pour laisser à l’Assassin le temps de s’échapper.' : 'Couvrez le groupe avec un sort de zone sur les nouvelles invocations.'
   };
 }
@@ -151,10 +154,15 @@ function draw(animate = false) {
   // Un seul faisceau à la fois, connecté à la cible choisie à cet instant.
   const link = $('raid-beam');
   const onRogue = impact || (riposte && turn);
+  // L'arc doré indique l’amplification, le ruban vert indique un soin.
+  const boosting = !riposte || (full && !turn);
+  link.setAttribute('stroke', boosting ? 'var(--light)' : 'var(--aid)');
+  $('raid-green').textContent = boosting ? 'Amplification' : 'Soin';
+  $('raid-green').classList.toggle('boost', boosting);
   link.setAttribute('d', onRogue ? (impact ? 'M82 124Q190 -24 400 26' : 'M82 124Q280 -20 ' + (landingX-16) + ' 136')
     : full && riposte ? 'M82 124Q299 -47 572 126' : 'M82 124Q120 76 164 129');
   show('ward', !moment);
-  show('pulse',riposte && (turn || !full));
+  show('pulse',!boosting);
   if (animate) animateRaid(solo, impact, turn);
 }
 
@@ -331,3 +339,11 @@ gateButton.addEventListener('click', () => {
   gateButton.querySelector('span').textContent = action;
   if (!motion.matches) flash(gate.querySelector('.portal'));
 });
+
+// Une adresse par portrait pour retrouver directement une classe.
+function selectPortraitFromUrl() {
+  const match = classButtons.find(b => '#' + b.id === location.hash);
+  if (match) chooseClass(match.dataset.class);
+}
+window.addEventListener('hashchange', selectPortraitFromUrl);
+selectPortraitFromUrl();

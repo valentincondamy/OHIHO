@@ -9,12 +9,12 @@
   <meta property="og:url" content="https://ohiho.vercel.app/plan">
   <meta property="og:title" content="La tour aux 100 étages · OHIHO">
   <meta property="og:description" content="Un biome par étage, un boss pour ouvrir la porte. Le plan interactif du prochain Action-RPG du studio OHIHO.">
-  <meta property="og:image" content="https://ohiho.vercel.app/plan/carriere.webp">
+  <meta property="og:image" content="https://ohiho.vercel.app/plan/carriere-azur.webp">
   <meta property="og:image:alt" content="Un aventurier s’élance au grappin vers un golem colossal dans une ancienne carrière.">
   <meta name="theme-color" content="#10101b">
   <link rel="icon" href="/launcher/mark.svg">
   <link rel="preload" href="/launcher/jakarta.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/plan/carriere.webp" as="image">
+  <link rel="preload" href="/plan/carriere-azur.webp" as="image">
   <link rel="stylesheet" href="/plan/plan.css">
   <script defer src="/plan/plan.js"></script>
 </head>
@@ -49,14 +49,17 @@
 </header>
 <main>
   <section class="hero" aria-labelledby="titre">
-    <img class="art" src="/plan/carriere.webp" alt="Un Assassin en plein vol, suspendu à deux grappins sur l’épaule du golem." width="1983" height="793" fetchpriority="high">
+    <img class="art" src="/plan/carriere-azur.webp" alt="Sous les remparts d’une cité médiévale, l’Assassin s’élance au grappin vers le golem de la carrière." width="2003" height="785" fetchpriority="high">
     <div class="sparks" aria-hidden="true"></div>
     <div class="wrap intro">
       <div class="hero-text">
         <p class="label"><svg class="icon"><use href="#diamond"/></svg> Action-RPG 3D <span>·</span> En conception</p>
         <h1 id="titre">La tour aux <br><span>100 étages</span></h1>
         <p class="pitch">Chaque étage a son <strong>biome</strong>, ses monstres et ses ressources. Battez le boss pour ouvrir la <strong>porte dimensionnelle</strong> et monter d’un étage.</p>
-        <a class="cta" href="#aggro">Explorer le combat <svg class="icon"><use href="#arrow"/></svg></a>
+        <div class="actions">
+          <a class="cta" href="#classes">Voir les classes <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="battle-link" href="#aggro">Explorer le combat</a>
+        </div>
       </div>
       <span class="caption">Étage 01 · Le golem de pierre</span>
     </div>
@@ -282,12 +285,42 @@
     <div class="wrap chapter">
       <p class="label">02 <span></span> Classes</p>
       <h2>Un golem, <em>quatre classes</em></h2>
-      <p class="lead">Le poing du golem fissure le sol. Choisissez une classe pour voir comment elle réagit à la première frappe.</p>
+      <p class="lead">Choisissez un aventurier pour découvrir ses techniques et voir comment il réagit au premier coup du golem.</p>
       <div class="roles" role="group" aria-label="Choisir le point de vue d’une classe">
-        <button type="button" data-class="assassin" aria-pressed="true" aria-controls="fiche-assassin"><svg class="icon"><use href="#daggers"/></svg>Assassin</button>
-        <button type="button" data-class="tank" aria-pressed="false" aria-controls="fiche-tank"><svg class="icon"><use href="#shield"/></svg>Tank</button>
-        <button type="button" data-class="soigneur" aria-pressed="false" aria-controls="fiche-soigneur"><svg class="icon"><use href="#heal"/></svg>Soigneur</button>
-        <button type="button" data-class="mage" aria-pressed="false" aria-controls="fiche-mage"><svg class="icon"><use href="#frost"/></svg>Mage</button>
+        <button type="button" id="assassin" data-class="assassin" aria-pressed="true" aria-controls="fiche-assassin" aria-describedby="description-assassin">
+          <span class="portrait" aria-hidden="true">
+            <svg viewBox="0 0 500 786"><path class="ray" pathLength="1" d="M373 109 440 -2"/><path class="ray" pathLength="1" d="M429 110 486 -2"/></svg>
+          </span>
+          <span class="role-title"><svg class="icon" aria-hidden="true"><use href="#daggers"/></svg>Assassin</span>
+        </button>
+        <button type="button" id="tank" data-class="tank" aria-pressed="false" aria-controls="fiche-tank" aria-describedby="description-tank">
+          <span class="portrait" aria-hidden="true">
+            <svg viewBox="0 0 500 786"><path class="ray" pathLength="1" d="M268 470Q338 112 533 340"/><path class="flare" d="m349 329 9 44 38 8-38 8-9 44-9-44-37-8 37-8Z"/></svg>
+          </span>
+          <span class="role-title"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Tank</span>
+        </button>
+        <button type="button" id="soigneuse" data-class="soigneuse" aria-pressed="false" aria-controls="fiche-soigneuse" aria-describedby="description-soigneuse">
+          <span class="portrait" aria-hidden="true">
+            <svg viewBox="0 0 500 786"><path class="ray" pathLength="1" d="M-5 590C21 732 188 644 280 601Q403 541 511 579"/><path class="flare" d="m448 140 8 40 29 9-29 8-8 38-9-38-33-8 33-9Z"/></svg>
+          </span>
+          <span class="role-title"><svg class="icon" aria-hidden="true"><use href="#heal"/></svg>Soigneuse</span>
+        </button>
+        <button type="button" id="mage" data-class="mage" aria-pressed="false" aria-controls="fiche-mage" aria-describedby="description-mage">
+          <span class="portrait" aria-hidden="true">
+            <svg viewBox="0 0 500 786"><path class="flare" d="m397 452 13 63 58 11-58 12-13 62-14-62-58-12 58-11Z"/><path class="ray" pathLength="1" d="M395 541 481 238"/><path class="ray" pathLength="1" d="M395 541 292 367"/></svg>
+          </span>
+          <span class="role-title"><svg class="icon" aria-hidden="true"><use href="#frost"/></svg>Mage</span>
+        </button>
+      </div>
+      <div class="spell" aria-live="polite">
+        <span id="description-assassin" hidden>Un foulard jaune couvre le bas du visage. Deux câbles bleus jaillissent du grappin fixé au poignet.</span>
+        <p data-role="rogue" data-specific="assassin"><b>Double grappin.</b> Deux traits bleus indiquent les ancrages sur l’épaule du golem.</p>
+        <span id="description-tank" hidden>Un vétéran à la barbe carrée, tête nue, lève un imposant bouclier ivoire et or.</span>
+        <p data-role="tank" data-specific="tank" hidden><b>Parade parfaite.</b> Un arc doré jaillit du bouclier pour confirmer que le Tank a bloqué au bon moment.</p>
+        <span id="description-soigneuse" hidden>La Soigneuse aux cheveux bouclés sourit et tend une main gantée. Un ruban de lumière verte tourbillonne devant sa cape blanche.</span>
+        <p data-role="heal" data-specific="soigneuse" hidden><b>Soin continu.</b> Un ruban vert relie la Soigneuse à son allié. Il devient doré quand elle passe à l’amplification.</p>
+        <span id="description-mage" hidden>Une magicienne au chapeau violet fait apparaître des éclats de glace au-dessus de sa main.</span>
+        <p data-role="mage" data-specific="mage" hidden><b>Gel.</b> Des cristaux violets se forment sur l’articulation touchée et se brisent quand le ralentissement prend fin.</p>
       </div>
       <div class="classbody" aria-live="polite">
         <article class="sheet" data-role="rogue" id="fiche-assassin">
@@ -385,8 +418,8 @@
             <p><b>Épée et bouclier.</b> Après la parade, frappez le tendon d’Achille au clic gauche. Si le géant tombe à genoux, l’Assassin a une ouverture.</p>
           </div>
         </article>
-        <article class="sheet" data-role="heal" id="fiche-soigneur" hidden>
-          <figure><svg class="duel diagram" viewBox="0 0 396 220" role="img" aria-label="Le Soigneur utilise alternativement un faisceau de soin et un faisceau de renforcement." stroke="var(--outline)" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+        <article class="sheet" data-role="heal" id="fiche-soigneuse" hidden>
+          <figure><svg class="duel diagram" viewBox="0 0 396 220" role="img" aria-label="La Soigneuse utilise alternativement un faisceau de soin et un faisceau de renforcement." stroke="var(--outline)" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
     <path d="M16 96H380M16 201H380" stroke="var(--line)"/>
     <g fill="currentColor" text-anchor="middle" stroke="none" font-size="13" font-weight="650">
       <text x="198" y="31">Soin · clic gauche</text>
@@ -430,13 +463,18 @@
           <div>
             <p class="tag">Sorts de zone · Contrôle</p>
             <h3>Ralentir le geste du géant</h3>
-            <p>Les <b>sorts de zone</b> éliminent les groupes et les sbires invoqués. Le Mage fait moins de dégâts que l’Assassin sur une seule cible, mais peut le dépasser sur une vague.</p>
+            <p>Les <b>sorts de zone</b> éliminent les groupes et les sbires invoqués. La Mage fait moins de dégâts que l’Assassin sur une seule cible, mais peut le dépasser sur une vague.</p>
             <p><b>Épaule et coude.</b> Le gel ralentit la préparation ou le mouvement du poing. Le Tank gagne du temps pour parer.</p>
-            <p><b>Genou et cheville.</b> Le gel freine les pas et les rotations. Les alliés peuvent esquiver ou contourner le golem. Chaque sbire touché peut aussi se retourner contre le Mage.</p>
+            <p><b>Genou et cheville.</b> Le gel freine les pas et les rotations. Les alliés peuvent esquiver ou contourner le golem. Chaque sbire touché peut aussi se retourner contre la Mage.</p>
           </div>
         </article>
       </div>
       <div class="detailwrap">
+        <details>
+          <summary>À quoi ressemble le monde de la tour ?</summary>
+          <p>Les aventuriers évoluent dans un <b>monde médiéval fantastique en 3D stylisée</b>. Au premier étage, un viaduc relie les remparts de la cité aux falaises de la carrière. Le soleil éclaire les toits bleus et les cristaux violets qui percent la roche.</p>
+          <p>On doit pouvoir reconnaître les personnages de loin, au mouvement du foulard de l’Assassin ou à la forme du bouclier du Tank. Les sorts ont chacun un tracé distinct. Même quand les quatre aventuriers attaquent, la main du golem et la direction de son coup doivent rester visibles.</p>
+        </details>
         <details data-role="rogue" data-specific="assassin">
           <summary>Que se passe-t-il si le golem voit l’Assassin ?</summary>
           <p>Avec l’aggro, foncer sur sa nuque est dangereux. Le golem tourne la tête et ouvre la main pour saisir l’Assassin. Il peut encore couper ses câbles et faire une roulade à l’atterrissage. S’il insiste, la prise et la projection au sol pourraient lui coûter <b>50 à 70 % de ses PV</b>. Cette fourchette reste à tester.</p>
@@ -447,17 +485,17 @@
           <p>Une mauvaise direction laisse passer le coup. Trop tôt, le blocage consomme de l’endurance. Trop tard, le Tank subit une partie des dégâts. Une <b>parade parfaite</b> annule l’impact et augmente fortement la menace. Les parades parfaites consécutives aident à conserver l’aggro.</p>
           <p>Parmi les pistes à tester figurent l’esquive avec Espace, des feintes du golem, le recul du bouclier, le choc métallique et une brève résistance aux mises à terre successives.</p>
         </details>
-        <details data-role="heal" data-specific="soigneur" hidden>
-          <summary>Comment jouer Soigneur en solo ?</summary>
+        <details data-role="heal" data-specific="soigneuse" hidden>
+          <summary>Comment jouer Soigneuse en solo ?</summary>
           <p>Une piste reste à tester. Une amulette pourrait convertir les soins excédentaires en <b>onde offensive</b>. Bien esquiver permettrait de rester à pleine vie et de charger l’onde avec le sort de soin.</p>
         </details>
         <details data-role="mage" data-specific="mage" hidden>
-          <summary>Comment coordonner le Mage et le Soigneur ?</summary>
-          <p>Quand le golem invoque une vague, le Soigneur peut <b>amplifier la puissance magique du Mage</b>. Ce choix accélère le nettoyage de la salle mais prive temporairement le Tank du bonus de résistance.</p>
+          <summary>Comment coordonner la Mage et la Soigneuse ?</summary>
+          <p>Quand le golem invoque une vague, la Soigneuse peut <b>amplifier la puissance magique de la Mage</b>. Ce choix accélère le nettoyage de la salle mais prive temporairement le Tank du bonus de résistance.</p>
         </details>
         <details><summary>Deux autres classes à l’étude</summary>
           <p><b>Guerrier.</b> Des gantelets de rupture pourraient fissurer le plastron sur une frappe chargée, avant un second coup sur le cœur.</p>
-          <p><b>Tireur.</b> Une lunette de précision récompenserait les tirs sur les points faibles, notamment le cœur pendant sa brève exposition. Le Soigneur pourrait renforcer ses coups critiques.</p>
+          <p><b>Tireur.</b> Une lunette de précision récompenserait les tirs sur les points faibles, notamment le cœur pendant sa brève exposition. La Soigneuse pourrait renforcer ses coups critiques.</p>
         </details>
       </div>
     </div>
@@ -484,21 +522,22 @@
     </div>
     <div class="arena">
       <div class="arena-art">
-        <svg viewBox="0 0 640 203" id="raid-drawing" role="img" aria-label="Le Tank fait face au golem et garde son attention. Le Soigneur le protège pendant que l’Assassin s’élance vers la nuque." stroke="var(--outline)" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 640 203" id="raid-drawing" role="img" aria-label="Le Tank fait face au golem et garde son attention. La Soigneuse le protège pendant que l’Assassin s’élance vers la nuque." stroke="var(--outline)" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <g id="raid-rogue" stroke="var(--blueprint)" stroke-width="1.6" fill="var(--ice)">
       <path d="M-5-49 -12-41 -11-33 -5-29 5-30 9-37 5-49Z" fill="var(--blueprint)"/>
       <path d="M-12-41 -1-40 -5-35 -11-36Z" fill="var(--paper)"/>
-      <path d="M-6-28Q13-42 28-33L14-30 29-20Q11-26 5-18Z" fill="var(--crystal)"/>
+      <path d="M-10-34Q13-42 28-33L14-30 29-20Q11-26 5-18L-8-28Z" fill="var(--light)" stroke="var(--gold)"/>
       <path d="M-7-32 -11-21 -5-14 3-13 9-28Z"/>
       <path d="M-5-16 -14-10 -18-2H-11L-6-7 0-8 9-1 19-1 16-5 11-7 5-16Z" fill="var(--blueprint)"/>
       <path d="M-8-28 -18-22 -23-26 M6-25 11-18 17-22" stroke-width="4"/>
       <path d="M-23-23 -38-33 -22-28Z M16-19 30-28 15-24Z" fill="var(--crystal)"/>
     </g>
     <g id="raid-knight" stroke="var(--copper)" stroke-width="1.6">
-      <path d="M-6-43Q-16-60-29-47L-23-60Q-7-67 3-48Z" fill="var(--heat)"/>
-      <path d="M-11-40 -6-50 6-50 12-42 10-30 -6-30Z" fill="var(--warm)"/>
-      <path d="M-4-42 12-41 10-37 -2-38Z" fill="var(--copper)"/>
+      <path d="M-9-43 -4-54 8-51 11-43 14-40 11-39 9-31 -5-31Z" fill="var(--copper)"/>
+      <path d="M-9-39 -14-51 -10-58 0-56Q12-61 11-50L-4-47-5-40Z" fill="var(--warm)"/>
+      <path d="M-9-42 -3-41 2-36 11-37 12-29 2-27 -8-31Z" fill="var(--warm)"/>
+      <path d="M4-44 10-45" stroke="var(--shale)" stroke-width="2.4"/>
       <path d="M-13-32 -23-25 -14-15 0-13 13-27 4-33Z" fill="var(--gold)"/>
       <path d="M-15-17 -19-7 -26-4 -26-1 -12-1 -7-11 0-10 4-1 16-1 14-6 10-7 9-18Z" fill="var(--copper)"/>
       <path d="M-22-29 -14-38 -3-35 -7-24 -20-22Z" fill="var(--warm)"/>
@@ -508,6 +547,7 @@
       <path d="M18-30 22-24 18-18 14-24Z" fill="var(--heat)"/>
     </g>
     <g id="raid-healer" stroke="var(--jade)" stroke-width="1.5">
+      <path d="M-7-42Q-21-46-17-55T0-58Q8-54 2-46Z" fill="var(--shale)"/>
       <path d="M-5-34 -8-42 1-51 8-44 7-36 1-31Z" fill="var(--moss)"/>
       <path d="M0-42 7-43 5-37 1-36Z" fill="var(--paper)"/>
       <path d="M-5-35Q-18-28-19-9L-8-13 -13-1H13L5-24 8-33Z" fill="color-mix(in srgb,var(--moss) 25%,var(--paper))"/>
@@ -560,7 +600,7 @@
   <path d="M10 189H630M23 195H197M261 195H474M512 195H603" stroke="var(--line)"/>
   <g id="raid-aids">
     <use href="#raid-healer" transform="translate(49 188) scale(1.13)"/>
-    <path id="raid-beam" d="M82 124Q120 76 164 129" stroke="var(--aid)" stroke-width="3.1" stroke-dasharray="1 7"/>
+    <path id="raid-beam" d="M82 124Q120 76 164 129" stroke="var(--aid)" stroke-width="3.1"/>
     <g id="raid-pulse"><use href="#raid-cross" x="100" y="85"/><use href="#raid-cross" x="138" y="103"/></g>
     <path id="raid-ward" d="M132 118Q168 92 206 116L211 158Q192 188 165 188Q136 178 126 152Z" stroke="var(--aid)" stroke-width="2.2"/>
   </g>
@@ -600,7 +640,7 @@
 </svg>
 <div class="oh-names" aria-hidden="true">
   <span id="raid-mage-name" class="off" style="left:93%">Mage</span>
-  <span id="raid-healer-name" style="left:8%">Soigneur</span>
+  <span id="raid-healer-name" style="left:8%">Soigneuse</span>
   <span id="raid-tank-name" style="left:26%">Tank</span>
   <span style="left:53%">Golem</span>
   <span id="raid-rogue-name" style="left:68%">Assassin</span>
@@ -619,7 +659,7 @@
     </div>
     <dl id="tactics" aria-live="polite">
       <dt data-role="tank">Tank</dt><dd data-role="tank" id="raid-tank-move"></dd>
-      <dt data-role="heal">Soigneur</dt><dd data-role="heal" id="raid-heal-move"></dd>
+      <dt data-role="heal">Soigneuse</dt><dd data-role="heal" id="raid-heal-move"></dd>
       <dt data-role="rogue">Assassin</dt><dd data-role="rogue" id="raid-rogue-move"></dd>
       <dt data-role="mage">Mage</dt><dd data-role="mage" id="raid-mage-move"></dd>
     </dl>
@@ -627,8 +667,8 @@
       <p>La jauge sous les PV du boss indique à tous qui a l’aggro. Le premier vaut <b>100 %</b>. À <b>92 %</b>, l’Assassin risque de dépasser le Tank en frappant de nouveau. En groupe, choisissez « Riposte » et comparez les deux options.</p>
       <p>Un équipement pourrait modifier cette prise de risque. L’Assassin pourrait, par exemple, sacrifier 10 % de dégâts pour produire 30 % de menace en moins. Ces chiffres restent à tester.</p>
     </details>
-    <details><summary>Peut-on jouer sans Tank ni Soigneur ?</summary>
-      <p>Oui, c’est l’objectif. Chaque classe doit pouvoir terminer le donjon en solo. Les attaques lourdes, les ondes de choc à franchir en sautant et les temps de récupération du golem créent des occasions de riposter. Le Tank stabilise son orientation. Le Soigneur donne au groupe plus de marge en cas d’erreur.</p>
+    <details><summary>Peut-on jouer sans Tank ni Soigneuse ?</summary>
+      <p>Oui, c’est l’objectif. Chaque classe doit pouvoir terminer le donjon en solo. Les attaques lourdes, les ondes de choc à franchir en sautant et les temps de récupération du golem créent des occasions de riposter. Le Tank stabilise son orientation. La Soigneuse donne au groupe plus de marge en cas d’erreur.</p>
     </details>
   </section>
   <section class="shade" id="suite"><div class="wrap chapter">
@@ -641,7 +681,7 @@
       <li><h3>Échanges et PvP</h3><p>Envisager le commerce entre joueurs et les combats compétitifs.</p></li>
       <li><h3>MMO éventuel</h3><p>Explorer un monde persistant si la communauté et les moyens du studio le permettent.</p></li>
     </ol>
-    <details><summary>Quels choix restent ouverts ?</summary><p>Le thème, les monstres et les ressources des étages suivants restent à définir. La vue à l’épaule est retenue pour le Tank. La caméra des autres classes, la direction artistique, les valeurs de dégâts, les bonus, la durée de la provocation et l’équilibre en solo restent à tester. Les illustrations présentent une proposition d’univers.</p></details>
+    <details><summary>Quels choix restent ouverts ?</summary><p>Le thème, les monstres et les ressources des étages suivants restent à définir. La vue à l’épaule est retenue pour le Tank. La caméra des autres classes, les dégâts, les bonus, la durée de la provocation et l’équilibre en solo restent à tester. Les portraits et la carrière sont des illustrations de conception.</p></details>
   </div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="/"><img src="/launcher/mark.svg" alt="" width="30" height="30">OHIHO</a><a href="#haut">Retour en haut ↑</a></div></footer>
