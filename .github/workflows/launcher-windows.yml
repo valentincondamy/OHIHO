@@ -218,9 +218,10 @@ jobs:
           @echo off
           setlocal
           cd /d "%~dp0"
-          set "ROOT=%CD%"
+          set "ROOT=%CD%\%SHAPE%"
           set "BATCH=%CD%"
           set "PROJECT=%CD%\RAIDUP.uproject"
+          :package
           '@
           $stub = @'
           @echo off
@@ -246,5 +247,5 @@ jobs:
               } elseif ($LASTEXITCODE -ne 0) { throw "Echec du test $shape" }
               Write-Host "Archive Unreal | $shape OK"
           }
-          if (@(Get-ChildItem "$root\Builds\Win64-*\Windows\RAIDUP.exe").Count -ne 3) { throw 'Chemin Win64 inattendu' }
+          if (@(Get-ChildItem "$root\*\Builds\Win64-*\Windows\RAIDUP.exe").Count -ne 3) { throw 'Chemin Win64 inattendu' }
           exit 0
