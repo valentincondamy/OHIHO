@@ -15,9 +15,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       // Keep old download bookmarks working with a single executable on disk.
-      ...["OHIHO.exe", "Oyo.exe", "OHIHO-2.1.2.exe"].map((file) => ({
+      ...["OHIHO.exe", "Oyo.exe", "OHIHO-2.1.2.exe", "OHIHO-2.2.0.exe"].map((file) => ({
         source: `/launcher/${file}`,
-        destination: "/launcher/OHIHO-2.2.0.exe",
+        destination: "/launcher/OHIHO-2.2.1.exe",
       })),
       { source: "/launcher", destination: "/launcher/index.html" },
       { source: "/plan", destination: "/plan/index.html" },
