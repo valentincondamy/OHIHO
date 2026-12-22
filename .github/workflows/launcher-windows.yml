@@ -1,0 +1,85 @@
+name: Test du launcher OHIHO sur Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: windows-2025
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: public/launcher
+      - name: Tester la bibliothèque, l’installation et le lancement
+        shell: powershell
+        working-directory: public/launcher
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Add-Type -AssemblyName System.Windows.Forms
+          $base = 'https://ohiho.vercel.app/launcher/'
+          $target = Join-Path $env:RUNNER_TEMP 'OHIHO.exe'
+          Invoke-WebRequest ($base + 'OHIHO.exe') -OutFile $target -UseBasicParsing
+          if ((Get-FileHash $target).Hash -ne (Get-FileHash .\OHIHO.exe).Hash) { throw 'La production ne correspond pas au commit' }
+          $program = [Reflection.Assembly]::LoadFrom($target)
+          $type = $program.GetType('Start',$true)
+          $game = $program.GetType('Game',$true)
+          $priv = [Reflection.BindingFlags]'Instance,NonPublic'
+          $guest = [Activator]::CreateInstance($type.GetNestedType('Guest','NonPublic'),$true)
+          [Windows.Forms.Application]::EnableVisualStyles()
+          $form = [Activator]::CreateInstance($type,$priv,$null,@($guest),$null)
+          $type.GetField('window','Static,NonPublic').SetValue($null,$form)
+          function Read-Control([string]$name) { $type.GetField($name,$priv).GetValue($form) }
+          function Wait-Until([scriptblock]$condition,[int]$seconds=35) {
+              $end = [DateTime]::UtcNow.AddSeconds($seconds)
+              do {
+                  [Windows.Forms.Application]::DoEvents()
+                  if (& $condition) { return }
+                  Start-Sleep -Milliseconds 40
+              } until ([DateTime]::UtcNow -gt $end)
+              throw ('État inattendu | ' + (Read-Control state).Text + ' | ' + (Read-Control play).Text)
+          }
+          $form.Show()
+          Wait-Until { -not (Read-Control checking) }
+          $play = Read-Control play
+          $tabs = Read-Control tabs
+          if ((Read-Control index) -ne 1 -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Sélection initiale incorrecte' }
+          $tabs[0].PerformClick()
+          if ($play.Enabled -or $play.Text -notmatch 'préparation') { throw 'Le prototype non livré doit rester indisponible' }
+          Write-Host 'RAIDUP en attente de livraison. Aucune proposition de téléchargement du kit.'
+          (Read-Control about).PerformClick()
+          if (!(Read-Control setup).Visible) { throw 'Assistant studio absent' }
+          (Read-Control games).PerformClick()
+          foreach ($n in 1,2) {
+              $tabs[$n].PerformClick()
+              $title = (Read-Control titles)[$n]
+              if (!$play.Enabled -or $play.Text -ne 'Jouer') { throw 'Bouton Jouer absent' }
+              $play.PerformClick()
+              Wait-Until { (Read-Control running) } 95
+              $path = Join-Path ($game.GetProperty('Current',$priv).GetValue($title,$null)) $title.Exe
+              if (!(Test-Path -LiteralPath $path)) { throw 'Jeu absent' }
+              $key = [IO.Path]::GetFileNameWithoutExtension($path)
+              $child = Get-Process -Name $key -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $path }
+              if (!$child) { throw 'Processus de jeu absent' }
+              Write-Host ($title.Name + ' lancé en un clic | ' + $child.Id)
+              $form.Close()
+              $form.Dispose()
+              $child | Stop-Process
+              $form = [Activator]::CreateInstance($type,$priv,$null,@($guest),$null)
+              $type.GetField('window','Static,NonPublic').SetValue($null,$form)
+              $form.Show()
+              Wait-Until { -not (Read-Control checking) }
+              $play = Read-Control play
+              $tabs = Read-Control tabs
+              $tabs[$n].PerformClick()
+              if ($play.Text -ne 'Jouer' -or (Read-Control states)[$n].ToString() -ne 'CurrentVersion') { throw 'Jeu non reconnu à la réouverture' }
+              Write-Host ($title.Name + ' reconnu et à jour')
+          }
+          $form.Close()
+          $form.Dispose()
+          $studio = $game.GetMethod('StudioSource').Invoke($null,@($env:RUNNER_TEMP))
+          $project = $studio.Sync()
+          if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incomplètes' }
+          Write-Host 'Sources studio reçues et vérifiées. Aucune installation d’outils sur le runner.'

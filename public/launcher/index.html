@@ -1,5 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OHIHO Launcher 2.0 — RAIDUP, UPRAID et FRACAS Alpha</title>
-<meta name="description" content="Téléchargez OHIHO Launcher 2.0 pour Windows, jouez à UPRAID et FRACAS Alpha ou compilez le prototype RAIDUP avec Unreal Engine 5.9."><link rel="icon" href="/launcher/mark.svg"><link rel="stylesheet" href="/launcher/oyo.css?v=201"><link rel="canonical" href="https://ohiho.vercel.app/launcher"></head>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OHIHO Launcher 2.1 — RAIDUP, UPRAID et FRACAS Alpha</title>
+<meta name="description" content="Téléchargez OHIHO Launcher 2.1 pour Windows, puis cliquez sur Jouer. OHIHO installe et met à jour UPRAID et FRACAS Alpha sur votre PC."><link rel="icon" href="/launcher/mark.svg"><link rel="stylesheet" href="/launcher/oyo.css?v=210"><link rel="canonical" href="https://ohiho.vercel.app/launcher"></head>
 <body id="accueil">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -7,68 +7,51 @@
 </defs></svg>
 <header><div class="wrap bar"><a href="#accueil" class="brand"><img src="/launcher/mark.svg" width="44" height="44" alt="">OHIHO</a>
 <nav><a href="#accueil">Launcher</a><a href="#catalogue">Catalogue</a><a href="#studio">Le studio</a><a href="#faq">FAQ</a></nav>
-<a class="button mini" href="/launcher/OHIHO.exe?v=201" download><svg><use href="#down"/></svg>Télécharger</a></div></header>
+<a class="button mini" href="/launcher/OHIHO.exe?v=210" download><svg><use href="#down"/></svg>Télécharger</a></div></header>
 <main><section class="hero"><div class="wrap intro">
-<div class="copy"><div class="label"><i></i> STUDIO OHIHO &nbsp; / &nbsp; V2.0</div>
+<div class="copy"><div class="label"><i></i> STUDIO OHIHO &nbsp; / &nbsp; V2.1</div>
 <h1>OHIHO<br><span>Launcher</span></h1>
-<p>Installez UPRAID et FRACAS Alpha, repérez les mises à jour et découvrez la première salle de RAIDUP.</p>
-<a class="button" href="/launcher/OHIHO.exe?v=201" download><svg><use href="#win"/></svg>Télécharger pour Windows</a>
+<p>Choisissez votre jeu et cliquez sur <strong>Jouer</strong>. OHIHO s’occupe de l’installation et des mises à jour.</p>
+<a class="button" href="/launcher/OHIHO.exe?v=210" download><svg><use href="#win"/></svg>Télécharger pour Windows</a>
 <small>Windows 10 et 11 · 64 bits · 3,5 Mo · Sans compte</small>
-<a class="kit-link" href="#raidup">Découvrir le kit RAIDUP <span aria-hidden="true">↓</span></a>
+<a class="catalogue-link" href="#catalogue">Voir les jeux <span aria-hidden="true">↓</span></a>
 </div><div class="art"><div class="orbit"></div><img src="/launcher/oyo.png" alt="La mascotte du studio OHIHO en combinaison spatiale, manette en main"></div>
 </div></section>
 <div class="wrap benefits">
-<div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><h3>Une seule bibliothèque</h3><p>Vos titres OHIHO au même endroit.</p></div></div>
-<div><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M4 9a8 8 0 0 1 15-1l1 3m0 4a8 8 0 0 1-15 1l-1-3"/></svg><div><h3>Mises à jour</h3><p>Un badge vous prévient dans la bibliothèque.</p></div></div>
+<div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><h3>Une seule bibliothèque</h3><p>Un seul bouton pour lancer vos jeux.</p></div></div>
+<div><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M4 9a8 8 0 0 1 15-1l1 3m0 4a8 8 0 0 1-15 1l-1-3"/></svg><div><h3>Mises à jour</h3><p>OHIHO les applique avant la partie.</p></div></div>
 <div><svg viewBox="0 0 24 24"><path d="m3 3 18 18M2 8q2-2 5-3m4-1q6 0 11 4M5 12q3-3 6-3m5 1 3 2M8 16q4-3 8 0m-4 4h.01"/></svg><div><h3>Jeu hors ligne</h3><p>Retrouvez vos jeux déjà installés.</p></div></div></div>
 <section class="wrap block" id="catalogue"><div class="label">CATALOGUE</div><h2>Bibliothèque OHIHO</h2>
+<article class="univer" id="upraid">
+<video id="univer" controls playsinline preload="none" width="1280" height="800" aria-label="Les quatre aventuriers en mouvement dans la salle d’entraînement" poster="/launcher/univer/atelier.jpg?v=020" src="/launcher/univer/atelier.mp4?v=020"></video>
+<div><div class="label">PROTOTYPE UNITY　 /　 JOUABLE</div><h3>UPRAID</h3>
+<p>À la première personne, enchaînez les coups de dague de l’Assassin, parez avec le Tank ou lancez les sorts de la Soigneuse et de la Mage. La salle se joue en solo, sans ennemis.</p>
+<p><strong>Tab</strong> pour changer de classe, <strong>F</strong> pour inspecter les armes et <strong>T</strong> pour le ralenti. <strong>Échap</strong> affiche les commandes.</p>
+<div class="links"><a href="/launcher/OHIHO.exe?v=210" download="OHIHO.exe">Télécharger le launcher ↓</a><a href="#raidup">Voir RAIDUP ↓</a></div>
+</div></article>
+<article><img src="/launcher/zone.jpg" alt="La salle de tir de FRACAS Alpha avec son revolver et ses cibles orange"><div><div class="label">FPS　 /　 ALPHA JOUABLE</div><h3>FRACAS Alpha</h3><p>Dans Zone 01, enchaînez les doubles sauts et les glissades pour toucher neuf cibles au revolver. Pas de chrono, à vous de trouver votre rythme.</p><a href="/launcher/fracas.html">Voir le prototype ↗</a></div></article>
 <article class="raidup" id="raidup">
   <a class="capture" href="/launcher/raidup/salle-des-lames.png" aria-label="Agrandir la capture de RAIDUP sur Mac">
     <img src="/launcher/raidup/salle-des-lames.png" width="1280" height="720" loading="lazy" alt="Deux dagues en garde face aux trois cibles de la Salle des lames dans Unreal Engine sur Mac">
     <span>Capture du jeu sur Mac <b aria-hidden="true">↗</b></span>
   </a>
   <div>
-    <div class="label">UNREAL ENGINE 5.9</div>
+    <div class="label">UNREAL ENGINE 5.9　 /　 EN PRÉPARATION</div>
     <h3>RAIDUP</h3>
     <p>Dans la Salle des lames, enchaînez les frappes de l’Assassin, esquivez en roulade et traversez l’arène au grappin.</p>
-    <p><strong>Projet à compiler.</strong> Le ZIP contient le code C++, les ressources et le launcher. La version Windows prête à jouer reste en préparation.</p>
-    <a class="button kit-download" href="/launcher/raidup/RAIDUP-UE5.zip" download="RAIDUP-UE5.zip"><svg aria-hidden="true"><use href="#down"/></svg>Télécharger le kit · 16,4 Mo</a>
-    <div class="links"><a href="#compiler">Guide de compilation</a><a href="/plan">Le plan du jeu ↗</a></div>
+    <p>La version Windows est en préparation. Le bouton <strong>Jouer</strong> apparaîtra dans OHIHO dès sa sortie.</p>
+    <div class="links"><a href="/plan">Découvrir le projet ↗</a></div>
   </div>
 </article>
-<details id="compiler" class="guide"><summary>Comment lancer RAIDUP depuis le kit ?</summary>
-  <p>Le prototype a été testé sur Mac. Le parcours de compilation Windows reste à valider sur PC.</p>
-  <p><strong>Sur Windows</strong>, extrayez le ZIP dans un dossier court, puis ouvrez <code>0 - Demarrer RAIDUP.cmd</code>. L’assistant vérifie Unreal Engine 5.9 et Visual Studio avec les outils de développement de jeux en C++. Installez les outils manquants, puis relancez le script. Après la compilation, sélectionnez « Tester RAIDUP » dans OHIHO.</p>
-  <p><strong>Sur Mac</strong>, installez Unreal Engine 5.9, Xcode et le composant Metal, puis lancez <code>Jouer sur Mac.command</code>. Consultez le fichier <code>LIRE-MOI.txt</code> inclus pour les prérequis et les commandes.</p>
-</details>
-<article class="univer" id="upraid">
-<video id="univer" controls playsinline preload="none" width="1280" height="800" aria-label="Les quatre aventuriers en mouvement dans la salle d’entraînement" poster="/launcher/univer/atelier.jpg?v=020" src="/launcher/univer/atelier.mp4?v=020"></video>
-<div><div class="label">PROTOTYPE UNITY　 /　 JOUABLE</div><h3>UPRAID</h3>
-<p>À la première personne, enchaînez les coups de dague de l’Assassin, parez avec le Tank ou lancez les sorts de la Soigneuse et de la Mage. La salle se joue en solo, sans ennemis.</p>
-<p><strong>Tab</strong> pour changer de classe, <strong>F</strong> pour inspecter les armes et <strong>T</strong> pour le ralenti. <strong>Échap</strong> affiche les commandes.</p>
-<div class="links"><a href="/launcher/OHIHO.exe?v=201" download="OHIHO.exe">Télécharger le launcher ↓</a><a href="#raidup">Voir RAIDUP ↑</a></div>
-</div></article>
-<article><img src="/launcher/zone.jpg" alt="La salle de tir de FRACAS Alpha avec son revolver et ses cibles orange"><div><div class="label">FPS　 /　 ALPHA JOUABLE</div><h3>FRACAS Alpha</h3><p>Dans Zone 01, enchaînez les doubles sauts et les glissades pour toucher neuf cibles au revolver. Pas de chrono, à vous de trouver votre rythme.</p><a href="/launcher/fracas.html">Voir le prototype ↗</a></div></article></section>
+</section>
 <section class="wrap block studio" id="studio"><div><div class="label">LE STUDIO</div><h2>Bienvenue chez OHIHO.</h2></div><p>OHIHO est un studio de développement de jeux vidéo et d’applications. Avec OHIHO Launcher, nous partageons nos créations dès les premières versions. FRACAS Alpha reste accessible pour découvrir notre premier prototype de tir.</p></section>
 <section class="wrap block" id="faq"><div class="label">FAQ</div><h2>Avant de vous lancer</h2>
-<details><summary>Comment installer OHIHO Launcher ?</summary><p>Téléchargez OHIHO.exe et ouvrez-le sur votre PC Windows. Sélectionnez UPRAID (environ 30 Mo) ou FRACAS Alpha (environ 25 Mo), puis « Installer et jouer ». Ces deux jeux fonctionnent sans l’éditeur Unreal.</p></details>
-<details><summary>Quelle différence entre RAIDUP et UPRAID ?</summary><p>RAIDUP est le nouveau prototype de combat sous Unreal Engine 5.9, disponible en <a href="#raidup">kit à compiler</a>. UPRAID est le prototype Unity avec les quatre classes. Il reste jouable depuis le launcher.</p></details>
-<details><summary>Comment passer au launcher 2.0 ?</summary><p>Fermez l’ancien launcher et téléchargez OHIHO.exe une fois. Le nouveau launcher retrouve les installations existantes d’UPRAID et de FRACAS Alpha. Les mises à jour des jeux passent ensuite par la bibliothèque.</p></details>
+<details><summary>Comment jouer sur Windows ?</summary><p>Téléchargez OHIHO.exe et ouvrez-le une fois sur votre PC. Sélectionnez UPRAID (environ 30 Mo) ou FRACAS Alpha (environ 25 Mo) et cliquez sur « Jouer ». OHIHO installe le jeu, vérifie ses fichiers et le lance. Vous n’avez besoin ni d’un compte ni d’un moteur de jeu.</p></details>
+<details><summary>Quelle différence entre RAIDUP et UPRAID ?</summary><p>UPRAID permet de tester les quatre classes dans la salle d’entraînement. RAIDUP est le nouveau prototype de combat sous Unreal Engine 5.9. Sa version Windows est en préparation.</p></details>
+<details><summary>Comment passer au launcher 2.1 ?</summary><p>Fermez l’ancien launcher et remplacez-le une fois par le nouvel OHIHO.exe. Vous retrouverez vos jeux installés. Leurs prochaines mises à jour passeront par le bouton « Jouer ».</p></details>
 <details><summary>Pourquoi Windows peut-il afficher un avertissement ?</summary><p>OHIHO.exe ne dispose pas encore d’un certificat de signature Windows. Vous pouvez <a href="/launcher/SHA256SUMS.txt">comparer les empreintes SHA-256 des fichiers</a>. Si votre antivirus signale une menace, interrompez l’installation et gardez vos protections actives.</p></details>
-<details><summary>J’ai déjà FRACAS Alpha. Faut-il le réinstaller ?</summary><p>OHIHO retrouve automatiquement l’installation du précédent lanceur. Si vous avez extrait le ZIP actuel à la main, placez OHIHO.exe à côté de FracasLab.exe avant le premier lancement pour importer le jeu.</p></details>
+<details><summary>Dois-je réinstaller mes jeux ?</summary><p>OHIHO retrouve les jeux installés par le précédent launcher. Si un fichier manque ou a été modifié, cliquez sur « Jouer » pour le réparer automatiquement.</p></details>
 <details><summary>Faut-il créer un compte ?</summary><p>Non. La bibliothèque fonctionne en mode invité sur votre PC, sans inscription.</p></details>
-<details><summary>Comment fonctionnent les mises à jour ?</summary><p>À l’ouverture puis toutes les minutes, OHIHO compare vos jeux installés aux versions publiées. Un badge MAJ apparaît sur le jeu concerné. Cliquez sur « Mettre à jour et jouer » quand vous êtes prêt. Si vous êtes en pleine partie, elle continue normalement. Le bouton « Actualiser » lance une vérification immédiate. Hors ligne, la dernière installation vérifiée reste disponible.</p></details></section></main>
+<details><summary>Comment fonctionnent les mises à jour ?</summary><p>À l’ouverture puis toutes les minutes, OHIHO compare vos jeux installés aux versions publiées. Un badge MAJ apparaît sur le jeu concerné. Cliquez sur « Jouer » pour appliquer la mise à jour et lancer la partie. Si vous êtes en pleine partie, elle continue normalement. Le bouton « Actualiser » lance une vérification immédiate. Hors ligne, la dernière installation vérifiée reste disponible.</p></details></section></main>
 <footer class="wrap bar"><a class="brand" href="#accueil"><img src="/launcher/mark.svg" width="38" alt="">OHIHO</a><a href="#accueil">Retour en haut ↑</a></footer>
-<script>
-function openGuide() {
-  if (location.hash === '#compiler') {
-    const guide = document.getElementById('compiler');
-    guide.open = true;
-    guide.scrollIntoView({block: 'start'});
-  }
-}
-window.addEventListener('hashchange', openGuide);
-document.querySelector('a[href="#compiler"]').addEventListener('click', () => { document.getElementById('compiler').open = true; });
-openGuide();
-</script>
 </body></html>
