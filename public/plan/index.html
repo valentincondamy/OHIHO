@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Tour Céleste · Plan du jeu — OHIHO</title>
-  <meta name="description" content="Gravissez les 100 étages de la Tour Céleste. Découvrez les quatre classes et testez la gestion de la menace face au golem du premier étage.">
+  <meta name="description" content="La Tour Céleste abrite 100 mondes, un par étage. Explorez le premier monde, découvrez les quatre classes et affrontez le golem de la carrière.">
   <link rel="canonical" href="https://ohiho.vercel.app/plan">
   <meta property="og:url" content="https://ohiho.vercel.app/plan">
   <meta property="og:title" content="La Tour Céleste · OHIHO">
-  <meta property="og:description" content="100 étages à gravir. Chaque étage abrite un biome, ses monstres et ses ressources. Vainquez le boss pour franchir la porte dimensionnelle.">
-  <meta property="og:image" content="https://ohiho.vercel.app/plan/tour-celeste.webp">
-  <meta property="og:image:alt" content="La Tour Céleste s’élève au-dessus des nuages, entourée d’anneaux dorés.">
+  <meta property="og:description" content="Chacun des 100 étages de la Tour Céleste abrite un monde entier. Vainquez son boss pour ouvrir la porte dimensionnelle vers le monde suivant.">
+  <meta property="og:image" content="https://ohiho.vercel.app/plan/mondes-celestes.webp">
+  <meta property="og:image:alt" content="Entre les anneaux de la Tour Céleste, chaque étage abrite un monde entier.">
   <meta name="theme-color" content="#10101b">
   <link rel="icon" href="/launcher/mark.svg">
   <link rel="preload" href="/launcher/jakarta.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/plan/tour-celeste.webp" as="image">
+  <link rel="preload" href="/plan/mondes-celestes.webp" as="image">
   <link rel="stylesheet" href="/plan/plan.css">
   <script defer src="/plan/plan.js"></script>
 </head>
@@ -49,13 +49,13 @@
 </header>
 <main>
   <section class="hero" aria-labelledby="titre">
-    <img class="art" src="/plan/tour-celeste.webp" alt="La Tour Céleste domine une mer de nuages. Des anneaux dorés entourent sa flèche étoilée." width="2001" height="786" fetchpriority="high">
+    <img class="art" src="/plan/mondes-celestes.webp" alt="Entre deux anneaux monumentaux de la Tour Céleste s’étend un monde de montagnes, de forêts et de fleuves. Au-dessus, on aperçoit un autre monde enneigé." width="2001" height="786" fetchpriority="high">
     <div class="sparks" aria-hidden="true"></div>
     <div class="wrap intro">
       <div class="hero-text">
         <p class="label"><svg class="icon"><use href="#diamond"/></svg> Action-RPG 3D <span>·</span> En conception</p>
         <h1 id="titre">La Tour <br><span>Céleste</span></h1>
-        <p class="pitch">Gravissez les <strong>100 étages</strong> de la tour. Chacun possède son biome, ses monstres et ses ressources. Vainquez le boss pour ouvrir la <strong>porte dimensionnelle</strong> vers l’étage suivant.</p>
+        <p class="pitch">Chacun des <strong>100 étages</strong> abrite un <strong>monde entier</strong>. Vous pouvez traverser des forêts, franchir une chaîne de montagnes et suivre un fleuve jusqu’à l’horizon sans jamais changer d’étage.</p>
         <div class="actions">
           <a class="cta" href="#parcours">Explorer la tour <svg class="icon"><use href="#arrow"/></svg></a>
           <a class="battle-link" href="#classes">Voir les classes</a>
@@ -64,11 +64,14 @@
     </div>
   </section>
   <section class="wrap chapter route" id="parcours">
+    <p class="label">01 <span></span> Ascension</p>
+    <h2>Un étage, <em>un monde</em></h2>
+    <p class="lead">Chaque monde a ses paysages, ses créatures et ses ressources. Pour atteindre le suivant, il faut trouver le donjon de l’étage et vaincre son boss. Sa défaite ouvre une <b>porte dimensionnelle</b>.</p>
     <div class="floor">
       <img src="/plan/carriere-azur.webp" width="2003" height="785" alt="L’Assassin s’élance au grappin vers le golem de pierre au cœur de la carrière.">
       <div class="floor-intro">
-        <p class="label">Étage 01 <span></span> Donjon</p>
-        <h2>La carrière <br><em>du golem</em></h2>
+        <p class="label">Premier monde <span></span> Donjon</p>
+        <h3>La carrière <br><em>du golem</em></h3>
         <a href="#aggro">Explorer le combat <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -124,7 +127,7 @@
     </svg><figcaption>
         <h3><button type="button" aria-expanded="false" aria-controls="etape-1">Les monstres<span aria-hidden="true"></span></button></h3>
         <p>Combattez les monstres du premier étage pour récolter de l’or et des matériaux.</p>
-        <p id="etape-1" class="step-more" hidden>Chaque biome fournit des ressources différentes. Revenez dans la carrière si une recette exige ses cristaux.</p>
+        <p id="etape-1" class="step-more" hidden>Les ressources varient d’un monde à l’autre. Revenez dans la carrière si une recette exige ses cristaux.</p>
       </figcaption></figure>
       <figure><svg class="plate" viewBox="0 0 200 157" fill="none" stroke="var(--outline)" stroke-width=".96" aria-hidden="true">
       <path d="M14 109 96 81 186 106 186 114 103 144 14 117Z" fill="var(--shale)"/>
@@ -252,7 +255,7 @@
       <button type="button" id="gate-button"><span>Vaincre le golem</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
     <details>
-      <summary>Que garde-t-on en changeant d’étage ?</summary>
+      <summary>Que garde-t-on en passant d’un monde à l’autre ?</summary>
       <p>Le personnage conserve <b>ses niveaux, son or, ses ressources et ses équipements</b>. On peut revenir chercher le composant rare d’une recette, changer d’équipement ou s’entraîner à vaincre le boss avec moins d’aide.</p>
       <p>À maîtrise égale, le meilleur équipement donne l’avantage. À équipement égal, la précision, les déplacements et le timing départagent les joueurs. Une esquive réussie peut rendre possible un combat qu’on pensait hors de portée.</p>
       <p><strong>Piste de fabrication.</strong> Des éclats de roche, des cristaux et un cœur de golem rare pourraient servir à forger une panoplie inspirée du boss.</p>
@@ -449,7 +452,7 @@
       <div class="detailwrap">
         <details>
           <summary>À quoi ressemble l’intérieur de la Tour Céleste ?</summary>
-          <p>Les aventuriers évoluent dans un <b>monde médiéval fantastique en 3D stylisée</b>. Chaque étage forme un monde à part entière. Dans la carrière du premier étage, un viaduc enjambe les falaises et des cristaux violets percent la roche.</p>
+          <p>Les aventuriers évoluent dans un <b>monde médiéval fantastique en 3D stylisée</b>. Chaque étage a son propre ciel et son propre horizon. La carrière du golem n’occupe qu’une petite partie du premier monde. Un viaduc y enjambe les falaises et des cristaux violets percent la roche.</p>
           <p>On doit pouvoir reconnaître les personnages de loin, au mouvement du foulard de l’Assassin ou à la forme du bouclier du Tank. Les sorts ont chacun un tracé distinct. Même quand les quatre aventuriers attaquent, la main du golem et la direction de son coup doivent rester visibles.</p>
         </details>
         <details data-role="rogue" data-specific="assassin">
@@ -658,7 +661,7 @@
       <li><h3>Échanges et PvP</h3><p>Envisager le commerce entre joueurs et les combats compétitifs.</p></li>
       <li><h3>MMO éventuel</h3><p>Explorer un monde persistant si la communauté et les moyens du studio le permettent.</p></li>
     </ol>
-    <details><summary>Quels choix restent ouverts ?</summary><p>Le thème, les monstres et les ressources des étages suivants restent à définir. La vue à l’épaule est retenue pour le Tank. La caméra des autres classes, les dégâts, les bonus, la durée de la provocation et l’équilibre en solo restent à tester. Les portraits et la carrière sont des illustrations de conception.</p></details>
+    <details><summary>Quels choix restent ouverts ?</summary><p>Les paysages, les monstres et les ressources des autres mondes restent à définir. La vue à l’épaule est retenue pour le Tank. La caméra des autres classes, les dégâts, les bonus, la durée de la provocation et l’équilibre en solo restent à tester. Les portraits et la carrière sont des illustrations de conception.</p></details>
   </div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="/"><img src="/launcher/mark.svg" alt="" width="30" height="30">OHIHO</a><a href="#haut">Retour en haut ↑</a></div></footer>

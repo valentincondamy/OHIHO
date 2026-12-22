@@ -325,9 +325,9 @@ const gateStates = {
   locked: ['Étage 1 sur 100', 'Porte dimensionnelle fermée',
     'Le golem de pierre garde le passage. Il faut le vaincre pour quitter cet étage.', 'Vaincre le golem', 'open'],
   open: ['Étage 1 sur 100 · Boss vaincu', 'La porte s’ouvre',
-    'Le golem est tombé. Franchissez le portail pour rejoindre le biome suivant avec votre équipement et votre butin.', 'Franchir la porte', 'crossed'],
-  crossed: ['Étage 2 sur 100', 'Un nouveau biome',
-    'D’autres monstres, ressources et boss vous attendent. À chaque étage, battez le boss pour poursuivre l’ascension jusqu’au sommet.', 'Revoir l’étage 1', 'locked']
+    'Le golem est tombé. Franchissez la porte dimensionnelle pour rejoindre le monde suivant avec votre équipement et votre butin.', 'Franchir la porte', 'crossed'],
+  crossed: ['Étage 2 sur 100', 'Un nouveau monde',
+    'Un autre ciel s’étend au-dessus de vous. Explorez ce monde pour découvrir ses ressources, ses créatures et le boss qui garde le passage vers le troisième étage.', 'Revoir l’étage 1', 'locked']
 };
 gateButton.addEventListener('click', () => {
   const state = gateStates[gate.dataset.state][4];
