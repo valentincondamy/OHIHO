@@ -26,6 +26,16 @@ jobs:
           $program = [Reflection.Assembly]::LoadFrom($target)
           $type = $program.GetType('Start',$true)
           $game = $program.GetType('Game',$true)
+          # Validate the production installer on a separate clean profile before UI tests.
+          $testRoot = Join-Path $env:RUNNER_TEMP 'test-library'
+          $library = $game.GetMethod('Library').Invoke($null,@($testRoot))
+          foreach ($n in 1,2) {
+              $product = $library[$n]
+              Write-Host ('Verification | ' + $product.Name)
+              $file = $product.PreparePlay()
+              if (!(Test-Path -LiteralPath $file) -or $product.Inspect().ToString() -ne 'CurrentVersion') { throw 'Installation incomplete' }
+              Write-Host ('Installation validee | ' + $product.Name)
+          }
           $priv = [Reflection.BindingFlags]'Instance,NonPublic'
           $guest = [Activator]::CreateInstance($type.GetNestedType('Guest','NonPublic'),$true)
           [Windows.Forms.Application]::EnableVisualStyles()
@@ -42,6 +52,13 @@ jobs:
               throw ('Etat inattendu | ' + (Read-Control state).Text + ' | ' + (Read-Control play).Text)
           }
           [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $deadline = New-Object Windows.Forms.Timer
+          $deadline.Interval = 90000
+          $deadline.add_Tick({
+              [Console]::Error.WriteLine('Delai depasse | ' + (Read-Control state).Text + ' | ' + (Read-Control play).Text)
+              [Environment]::Exit(2)
+          })
+          $deadline.Start()
           $form.Show()
           Wait-Until { -not (Read-Control checking) }
           $play = Read-Control play
@@ -60,6 +77,8 @@ jobs:
               $title = (Read-Control titles)[$n]
               if (!$play.Enabled -or $play.Text -ne 'Jouer') { throw 'Bouton Jouer absent' }
               Write-Host ('Test de Jouer | ' + $title.Name)
+              $deadline.Stop()
+              $deadline.Start()
               $play.PerformClick()
               Wait-Until { (Read-Control running) } 95
               $path = Join-Path ($game.GetProperty('Current',$priv).GetValue($title,$null)) $title.Exe
@@ -83,6 +102,7 @@ jobs:
           }
           $form.Close()
           $form.Dispose()
+          $deadline.Stop()
           $studio = $game.GetMethod('StudioSource').Invoke($null,@($env:RUNNER_TEMP))
           $project = $studio.Sync()
           if (!(Test-Path (Join-Path $project 'Tools\Windows.cmd'))) { throw 'Sources incompletes' }
