@@ -140,6 +140,26 @@ jobs:
           using System;
           using System.Windows.Forms;
           public static class WizardCheck {
+              public static void Toggle(Button setup, bool activate, string path) {
+                  bool clicked=false;
+                  using(var timer=new Timer { Interval=125 }) {
+                      timer.Tick+=delegate {
+                          foreach(Form f in Application.OpenForms) {
+                              var toggle=f.Controls["PreviewMode"] as Button;
+                              if(toggle==null) continue;
+                              timer.Stop();
+                              if(!toggle.Enabled || toggle.Text.StartsWith("Activer")!=activate) { f.Close(); return; }
+                              if(activate) using(var bmp=new System.Drawing.Bitmap(f.Width,f.Height)) {
+                                  f.DrawToBitmap(bmp,new System.Drawing.Rectangle(0,0,f.Width,f.Height));
+                                  bmp.Save(path,System.Drawing.Imaging.ImageFormat.Png);
+                              }
+                              clicked=true; toggle.PerformClick(); return;
+                          }
+                      };
+                      timer.Start(); setup.PerformClick();
+                  }
+                  if(!clicked)throw new Exception("Test mode unavailable");
+              }
               public static void Test(Button setup, bool hasFixture, string labelVersion) {
                   string error=null;
                   bool pressed=false,observed=false;
@@ -194,6 +214,41 @@ jobs:
           Set-Content -Encoding ascii -LiteralPath (Join-Path $batch 'Build.bat') -Value @('@echo error C1234: OHIHO_STUDIO_CI','@exit /b 2')
           $env:RAIDUP_ENGINE = $fake
           [WizardCheck]::Test((Read-Control setup),$true,$labelVersion)
+          # Fast path uses the real signed project and Windows.cmd. Stand-ins replace
+          # Unreal on this clean runner. Neither a Shipping build nor a second compile is expected.
+          $fixture = @'
+          using System;
+          using System.IO;
+          public class PreviewGame {
+            public static int Main(string[] args) {
+              if(args.Length<3 || !File.Exists(args[0]) || args[1]!="/Engine/Maps/Entry" || args[2]!="-game")return 5;
+              File.AppendAllText("preview-launched.txt","X"); return 0;
+            }
+          }
+          '@
+          Add-Type -TypeDefinition $fixture -OutputAssembly (Join-Path $bin 'UnrealEditor.exe') -OutputType WindowsApplication
+          Set-Content -Encoding ascii -LiteralPath (Join-Path $batch 'Build.bat') -Value @(
+              '@echo off','if not exist Binaries\Win64 mkdir Binaries\Win64',
+              'echo module>Binaries\Win64\UnrealEditor-RAIDUP.dll',
+              'echo compiled>>"%RUNNER_TEMP%\preview-build-count.txt"','exit /b 0')
+          $studioScreen = Join-Path $screens 'studio.png'
+          [WizardCheck]::Toggle((Read-Control setup),$true,$studioScreen)
+          Wait-Until { -not (Read-Control checking) -and (Read-Control state).Text.StartsWith("Mode test") }
+          $enabled = $game.GetProperty('PreviewEnabled')
+          if (!$enabled.GetValue($null,$null) -or !$play.Enabled) { throw 'Mode test inactif' }
+          Save-Screen 'mode-test'
+          $marker = Join-Path $env:LOCALAPPDATA 'OHIHO\Studio\Apercu\current\preview-launched.txt'
+          foreach ($n in 1,2) {
+              $play.PerformClick()
+              Wait-Until { -not (Read-Control busy) -and -not (Read-Control running) -and -not (Read-Control checking) }
+              if (!(Test-Path $marker) -or (Get-Content -Raw $marker) -ne ('X' * $n)) { throw 'Partie de test non lancee' }
+              if ((Read-Control status).ToString() -ne 'CurrentVersion') { throw 'Version de test non suivie' }
+          }
+          if (@(Get-Content (Join-Path $env:RUNNER_TEMP 'preview-build-count.txt')).Count -ne 1) { throw 'Compilation repetee' }
+          [WizardCheck]::Toggle((Read-Control setup),$false,$studioScreen)
+          Wait-Until { -not (Read-Control checking) }
+          if ($enabled.GetValue($null,$null) -or (Read-Control state).Text.StartsWith("Mode test")) { throw 'Mode test toujours actif' }
+          Write-Host 'Mode test OK | Jouer x2, une compilation simulee, retour a la version publique'
           Remove-Item Env:\RAIDUP_ENGINE
           $deadline.Stop()
           $form.Close()
