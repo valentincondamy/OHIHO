@@ -1,0 +1,3 @@
+# Signed manifests must remain byte-identical across checkouts.
+public/launcher/launcher.txt -text
+public/launcher/raidup/**/release.txt -text

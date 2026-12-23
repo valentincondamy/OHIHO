@@ -30,7 +30,7 @@ jobs:
               try {
                   $feedFile = Join-Path $env:RUNNER_TEMP 'current-feed.txt'
                   Invoke-WebRequest ($base + 'launcher.txt?ci=' + [DateTime]::UtcNow.Ticks) -OutFile $feedFile -UseBasicParsing
-                  if ((Get-FileHash $feedFile).Hash -ne (Get-FileHash 'launcher.txt').Hash) {
+                  if (((Get-Content $feedFile) -join [char]10) -cne ((Get-Content 'launcher.txt') -join [char]10)) {
                       Start-Sleep -Seconds 5
                       continue
                   }
