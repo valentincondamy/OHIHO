@@ -28,6 +28,12 @@ jobs:
           $expected = (Get-FileHash $downloadName).Hash
           for ($attempt=0; $attempt -lt 30; $attempt++) {
               try {
+                  $feedFile = Join-Path $env:RUNNER_TEMP 'current-feed.txt'
+                  Invoke-WebRequest ($base + 'launcher.txt?ci=' + [DateTime]::UtcNow.Ticks) -OutFile $feedFile -UseBasicParsing
+                  if ((Get-FileHash $feedFile).Hash -ne (Get-FileHash 'launcher.txt').Hash) {
+                      Start-Sleep -Seconds 5
+                      continue
+                  }
                   Invoke-WebRequest ($base + $downloadName + '?ci=' + $env:GITHUB_SHA) -OutFile $target -UseBasicParsing
               } catch {
                   if ($attempt -ge 29 -or [int]$_.Exception.Response.StatusCode -ne 404) { throw }
@@ -108,7 +114,7 @@ jobs:
           if (!(Read-Control launcherAction).Visible -or (Read-Control prepared).Number.ToString() -ne $labelVersion) { throw ('Mise a jour OHIHO absente | ' + (Read-Control launcherStatus).Text) }
           (Read-Control refresh).PerformClick()
           Wait-Until { -not (Read-Control checking) -and -not (Read-Control checkingLauncher) }
-          if (!(Read-Control launcherAction).Enabled -or !(Read-Control refresh).Enabled) { throw 'Actualisation incomplete' }
+          Wait-Until { (Read-Control launcherAction).Enabled -and (Read-Control refresh).Enabled }
           Write-Host ('Actualiser | ' + (Read-Control launcherStatus).Text)
           $play = Read-Control play
           $hasRelease = Test-Path -LiteralPath 'raidup/release.txt'
