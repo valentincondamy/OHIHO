@@ -49,6 +49,26 @@ jobs:
               throw 'Catalogue incorrect'
           }
           Write-Host 'Catalogue OK | RAIDUP uniquement'
+          # Simulate an older installation with the shipping update client. No developer key on CI.
+          $updater = $program.GetType('LauncherRelease',$true)
+          $updaterHome = Join-Path $env:RUNNER_TEMP 'OHIHO update test'
+          $prior = [version]'2.2.1'
+          $release = $updater.GetMethod('Check').Invoke($null,[object[]]@($updaterHome,$prior))
+          if ($release.Number.ToString() -ne $labelVersion -or (Get-FileHash $release.FileName).Hash -ne $expected) {
+              throw 'Mise a jour incorrecte'
+          }
+          $cached = $updater.GetMethod('Cached')
+          if (!$cached.Invoke($null,[object[]]@($updaterHome))) { throw 'Cache absent' }
+          $release.CreateShortcut($updaterHome)
+          $link = Join-Path $updaterHome 'OHIHO Launcher.lnk'
+          $shell = New-Object -ComObject WScript.Shell
+          if ($shell.CreateShortcut($link).TargetPath -ne $release.FileName) { throw 'Raccourci incorrect' }
+          Write-Host ('Raccourci et mise a jour du launcher valides | ' + $release.Number)
+          [IO.File]::WriteAllText($release.FileName,'incomplete')
+          if ($cached.Invoke($null,[object[]]@($updaterHome))) { throw 'Cache altere accepte' }
+          $repaired = $updater.GetMethod('Check').Invoke($null,[object[]]@($updaterHome,$prior))
+          if ((Get-FileHash $repaired.FileName).Hash -ne $expected) { throw 'Reparation du launcher impossible' }
+          Write-Host 'Cache altere refuse puis repare'
           $priv = [Reflection.BindingFlags]'Instance,NonPublic'
           $guest = [Activator]::CreateInstance($type.GetNestedType('Guest','NonPublic'),$true)
           [Windows.Forms.Application]::EnableVisualStyles()
@@ -84,7 +104,12 @@ jobs:
               } finally { $bitmap.Dispose() }
           }
           $form.Show()
-          Wait-Until { -not (Read-Control checking) }
+          Wait-Until { -not (Read-Control checking) -and -not (Read-Control checkingLauncher) }
+          if (!(Read-Control launcherAction).Visible -or (Read-Control prepared).Number.ToString() -ne $labelVersion) { throw ('Mise a jour OHIHO absente | ' + (Read-Control launcherStatus).Text) }
+          (Read-Control refresh).PerformClick()
+          Wait-Until { -not (Read-Control checking) -and -not (Read-Control checkingLauncher) }
+          if (!(Read-Control launcherAction).Enabled -or !(Read-Control refresh).Enabled) { throw 'Actualisation incomplete' }
+          Write-Host ('Actualiser | ' + (Read-Control launcherStatus).Text)
           $play = Read-Control play
           $hasRelease = Test-Path -LiteralPath 'raidup/release.txt'
           if (!(Read-Control library).Visible -or (Read-Control software).Visible -or $play.Text -ne 'Jouer' -or !$play.Enabled) { throw 'Selection initiale incorrecte' }
